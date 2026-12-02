@@ -371,6 +371,46 @@
         { "title": "Bristol MK, Heaton KW. Stool form scale as a useful guide to intestinal transit time. Scand J Gastroenterol. 1997 — Bristol Stool Scale foundational reference", "url": "https://pubmed.ncbi.nlm.nih.gov/9299672/" }
       ],
       "last_verified": "2026-11-11"
+    },
+    {
+      "slug": "monash-fodmap",
+      "name": "Monash FODMAP Diet",
+      "tagline": "The official app from Monash University — the team that invented the FODMAP diet — with the world's largest FODMAP-tested food database and a dietitian-oriented 3-phase diary.",
+      "website_url": "https://www.monashfodmap.com/",
+      "positioning": "Monash's own pitch: the authoritative low-FODMAP companion from the university that developed the diet. The app ships a traffic-light Food Guide of foods Monash has FODMAP-tested in its own lab, a registry of Monash-certified low-FODMAP branded products, 70+ recipes, and a Diary that walks you through the full 3-phase protocol (elimination, reintroduction challenges, personalisation) with symptom, stress and bowel-habit tracking you can export as a PDF for a dietitian.",
+      "pricing_notes": "One-time paid download — US$7.99 on the US App Store (Nov 2026 listing), with regional pricing from roughly US$8 to A$12.99 in other storefronts. The App Store listing shows no in-app purchases or subscriptions; a one-off purchase gets you ongoing free updates as new foods are tested.",
+      "features": [
+        { "name": "AI photo analysis of stool", "monash_fodmap": false, "poopcheck": true, "note": "The Monash app is manual-diary end to end. PoopCheck classifies Bristol type, colour and consistency from a single photo." },
+        { "name": "Bristol Stool Scale classification", "monash_fodmap": "Not surfaced — Diary logs \"bowel habits\" but the Bristol scale isn't named in Monash's public materials", "poopcheck": "Automatic from photo", "note": "Monash's app tracks bowel habits inside a food-and-symptom diary; its public pages and release notes don't describe a Bristol-scale picker." },
+        { "name": "FODMAP food database (traffic-light serving thresholds)", "monash_fodmap": "Hundreds of foods tested in Monash's own lab — \"largest database of FODMAP-tested foods in the world\"", "poopcheck": false, "note": "Monash's clearest advantage: the food values come from the lab that invented the diet." },
+        { "name": "Monash Low FODMAP Certified™ branded-product list", "monash_fodmap": true, "poopcheck": false, "note": "Monash runs the certification programme itself; the app surfaces the full registry." },
+        { "name": "Low-FODMAP recipes", "monash_fodmap": "70+ in-app recipes", "poopcheck": false },
+        { "name": "3-phase protocol guidance (elimination → reintroduction → personalisation)", "monash_fodmap": true, "poopcheck": false, "note": "Structured FODMAP Challenge module with reintroduction reminders (log symptoms a few hours after each dose and on Days 2 and 3)." },
+        { "name": "Food + symptom + stress + bowel-habit diary", "monash_fodmap": true, "poopcheck": "Coming with Premium analytics", "note": "Core workflow of the Monash app, built for sharing with a dietitian." },
+        { "name": "Diary history charts (7 / 14 / 28 days)", "monash_fodmap": true, "poopcheck": "Trend history + long-term charts" },
+        { "name": "PDF export for dietitian / clinician", "monash_fodmap": true, "poopcheck": "Export detailed reports (Premium)", "note": "iOS: share icon → date range → PDF. Android: share icon → preview → print → Save as PDF." },
+        { "name": "Daily gut-health score", "monash_fodmap": false, "poopcheck": true },
+        { "name": "AI digestive chat assistant", "monash_fodmap": false, "poopcheck": "SOFTie (Premium)" },
+        { "name": "Community / leaderboard / gamification", "monash_fodmap": false, "poopcheck": true },
+        { "name": "iCloud sync across Apple devices", "monash_fodmap": true, "poopcheck": "Cloud-synced with account controls", "note": "Monash added iCloud sync in the 5.x iOS update." },
+        { "name": "iOS availability", "monash_fodmap": "iOS 18+ / iPadOS 18+ / macOS 15+ (Apple Silicon) / visionOS 2+", "poopcheck": "iOS 15.0+", "note": "The latest Monash release requires iOS 18 or later; older iPhones can't run the current version." },
+        { "name": "Android availability", "monash_fodmap": "Android 9+ (Google Play)", "poopcheck": true, "note": "Both apps ship on Google Play; Monash's own help page lists Android 9 as the minimum." },
+        { "name": "Pricing model", "monash_fodmap": "One-time purchase ~US$7.99 (no subscription, no in-app purchases)", "poopcheck": "Free, no ads — Premium optional at $6.99/mo or $49.99/yr" },
+        { "name": "App-store rating", "monash_fodmap": "4.2★ US App Store (~2.6k ratings)", "poopcheck": "4.4★ US App Store (36 ratings)" }
+      ],
+      "strengths": "Monash is the source of truth for the low-FODMAP diet — the university literally developed the protocol, tests the foods in its own lab, and the app is listed in the American College of Gastroenterology's clinical practice guidelines for IBS. That provenance makes the traffic-light Food Guide and the Monash Low FODMAP Certified™ product list unmatched in this category, and the 3-phase Diary (elimination, reintroduction challenges with reminders, personalisation) with a shareable PDF export is built for working alongside a dietitian. One-time pricing of roughly US$7.99 — no subscription, no ads — is a refreshingly honest deal for an app used in 100+ countries since 2012.",
+      "weaknesses_for_user": "The Monash app is manual end-to-end: every food, symptom, stress rating and bowel-habit entry is tapped in by hand, and the Bristol Stool Scale isn't named in the app's public materials — so there's no automatic stool classification or image-based tracking. The feature surface is tightly scoped to the low-FODMAP protocol: no daily gut-health score, no AI chat, no community, no Apple Health integration described in public docs, and the latest iOS build requires iOS 18, which cuts out older iPhones.",
+      "when_competitor_is_better": "If you have IBS, want to run the low-FODMAP diet properly (ideally with a FODMAP-trained dietitian), and need authoritative portion thresholds from the lab that invented the protocol — plus a diary built around reintroduction challenges and a PDF your dietitian can read — the Monash FODMAP Diet app is the right tool, and a US$7.99 one-time purchase is hard to beat for the value.",
+      "when_poopcheck_is_better": "If you want effortless daily tracking — photograph your stool and get Bristol type, colour, consistency and a single daily gut-health score in seconds — or you're optimising general gut health rather than running a structured 3-phase FODMAP protocol, PoopCheck's AI approach gets you insights with far less logging fatigue. PoopCheck also offers an AI digestive chat assistant (SOFTie), community features and a genuine ad-free free tier on both iOS and Android, including older iPhones the current Monash build no longer supports.",
+      "sources": [
+        { "title": "Monash FODMAP Diet on the US App Store (price, rating, requirements)", "url": "https://apps.apple.com/us/app/monash-fodmap-diet/id586149216" },
+        { "title": "Monash FODMAP — What does the Monash FODMAP App offer? (Android 9+, Diary export)", "url": "https://monashfodmap.com/get-app-help/" },
+        { "title": "New features in the Monash FODMAP Diet App (iOS) — iCloud sync, PDF reports, Diary History charts, reintroduction reminders", "url": "https://monashfodmap.com/blog/new-features-in-the-monash-fodmap-diet-app-ios/" },
+        { "title": "Monash University — Low FODMAP Diet App success story (100+ countries, ACG guidelines listing, launched 2012)", "url": "https://www.monash.edu/industry/why-work-with-us/success-stories/fodmap" },
+        { "title": "Monash Low FODMAP Certified™ programme (certification of branded products and recipes)", "url": "https://www.monashfodmap.com/online-training/low-fodmap-certification/" },
+        { "title": "The Role of the FODMAP Diet in IBS — Vincenzi et al., Nutrients, 2024 (PMC) — 3-phase protocol context", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10857121/" }
+      ],
+      "last_verified": "2026-12-02"
     }
   ]
 }

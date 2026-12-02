@@ -19,6 +19,7 @@
     { "mode": "comparison", "slug": "bearable", "published_at": "2026-05-27", "source": "programmatic-writer" },
     { "mode": "comparison", "slug": "clever-poop", "published_at": "2026-06-10", "source": "programmatic-writer" },
     { "mode": "comparison", "slug": "poop-scanner", "published_at": "2026-07-08", "source": "programmatic-writer" },
-    { "mode": "comparison", "slug": "poopid", "published_at": "2026-11-11", "source": "programmatic-writer" }
+    { "mode": "comparison", "slug": "poopid", "published_at": "2026-11-11", "source": "programmatic-writer" },
+    { "mode": "comparison", "slug": "monash-fodmap", "published_at": "2026-12-02", "source": "programmatic-writer" }
   ]
 }

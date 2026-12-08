@@ -1,0 +1,241 @@
+Country,Clicks,Impressions,CTR,Position
+United States,6388,583145,1.1%,7.77
+United Kingdom,1649,143645,1.15%,8
+India,759,96080,0.79%,6.38
+Canada,712,67144,1.06%,7.78
+Australia,516,48975,1.05%,7.81
+Germany,206,15133,1.36%,5.82
+Netherlands,181,10683,1.69%,6.88
+Philippines,179,51695,0.35%,7.17
+Indonesia,176,17692,0.99%,7.25
+Ireland,154,17976,0.86%,7.08
+Italy,133,9900,1.34%,5.72
+Brazil,121,12898,0.94%,9.76
+Malaysia,109,12044,0.91%,6.07
+New Zealand,102,11876,0.86%,7.34
+South Africa,99,16239,0.61%,7.48
+Spain,98,7861,1.25%,6
+Singapore,95,12322,0.77%,7.68
+France,95,7568,1.26%,6.51
+Pakistan,89,14607,0.61%,6.91
+Poland,80,6708,1.19%,5.45
+Mexico,75,7333,1.02%,7.17
+Nigeria,70,10618,0.66%,6.55
+Sweden,68,6143,1.11%,6.38
+South Korea,63,3654,1.72%,5.83
+Thailand,56,5610,1%,6.1
+Romania,51,5161,0.99%,6.25
+Hong Kong,51,4704,1.08%,5.94
+Switzerland,49,3398,1.44%,6.07
+Japan,48,5741,0.84%,5.84
+United Arab Emirates,45,9665,0.47%,6.88
+Hungary,45,2882,1.56%,5.52
+Saudi Arabia,43,9210,0.47%,6.35
+Greece,43,4378,0.98%,5.64
+Denmark,42,3698,1.14%,6.15
+Norway,41,4591,0.89%,6.36
+Turkey,39,4197,0.93%,5.3
+Belgium,39,3762,1.04%,6.07
+Vietnam,38,3511,1.08%,8.53
+Portugal,37,3465,1.07%,6.06
+Austria,36,2413,1.49%,5.91
+Israel,34,3577,0.95%,6.68
+Czechia,34,2907,1.17%,5.47
+Bangladesh,32,5683,0.56%,7.92
+Finland,32,4448,0.72%,6.05
+Argentina,32,3381,0.95%,10.28
+Kenya,31,5037,0.62%,7.06
+Egypt,30,7983,0.38%,6.1
+Iran,26,1842,1.41%,6.02
+Russia,25,4399,0.57%,6.57
+Bulgaria,23,1939,1.19%,5.69
+Slovakia,23,1539,1.49%,5.12
+Croatia,21,2343,0.9%,6
+Serbia,20,2327,0.86%,5.81
+Taiwan,19,2751,0.69%,5.25
+Nepal,18,3089,0.58%,6.75
+Colombia,18,2123,0.85%,10.35
+Ghana,15,3045,0.49%,6.79
+Sri Lanka,15,2636,0.57%,6.3
+Iraq,15,2469,0.61%,5.9
+Ukraine,15,2406,0.62%,5.36
+Trinidad & Tobago,15,2295,0.65%,7.3
+Puerto Rico,15,1520,0.99%,7.11
+China,13,1430,0.91%,6.06
+Ethiopia,12,1311,0.92%,6.55
+Slovenia,12,1204,1%,5.98
+Barbados,12,972,1.23%,6.57
+Venezuela,12,927,1.29%,11.03
+Kuwait,11,1864,0.59%,6.91
+Chile,11,1737,0.63%,8.37
+Lebanon,10,1661,0.6%,6.66
+Lithuania,10,1572,0.64%,6.06
+Uganda,10,1544,0.65%,6.59
+Cyprus,10,1133,0.88%,6.25
+Peru,9,1676,0.54%,7.8
+Costa Rica,9,721,1.25%,6.76
+Azerbaijan,9,491,1.83%,7.4
+Luxembourg,9,438,2.05%,6.3
+Morocco,8,2648,0.3%,8.58
+Qatar,8,1967,0.41%,6.53
+Jordan,8,1759,0.45%,6.3
+Malta,8,1262,0.63%,6.32
+Zambia,8,1184,0.68%,6.94
+Albania,8,848,0.94%,7.45
+Bahamas,8,818,0.98%,6.85
+Panama,8,465,1.72%,6.62
+Cameroon,8,423,1.89%,6.57
+Isle of Man,8,406,1.97%,6.03
+Zimbabwe,7,1121,0.62%,6.63
+Estonia,7,1067,0.66%,5.57
+Mauritius,7,1031,0.68%,6.77
+Myanmar (Burma),7,970,0.72%,7.01
+Macedonia,7,797,0.88%,6.25
+Ecuador,7,789,0.89%,9.25
+Dominican Republic,7,766,0.91%,8.01
+Uzbekistan,7,491,1.43%,7.44
+Algeria,6,2173,0.28%,6.43
+Syria,6,1270,0.47%,5.57
+Tunisia,6,1112,0.54%,9.14
+Latvia,6,934,0.64%,6.14
+Iceland,6,609,0.99%,6.39
+Jamaica,5,2340,0.21%,7.11
+Oman,5,1256,0.4%,6.8
+Bahrain,5,1161,0.43%,6.75
+Guam,5,601,0.83%,6.54
+Jersey,5,421,1.19%,6.38
+Cambodia,4,893,0.45%,6.82
+Georgia,4,891,0.45%,6.27
+Guyana,4,608,0.66%,7.16
+Sudan,4,432,0.93%,6.31
+Papua New Guinea,4,291,1.37%,6.63
+Bosnia & Herzegovina,3,702,0.43%,6.59
+Belarus,3,630,0.48%,7.76
+Maldives,3,615,0.49%,6.88
+Yemen,3,508,0.59%,5.76
+Malawi,3,478,0.63%,6.81
+Botswana,3,459,0.65%,6.7
+Armenia,3,349,0.86%,6.52
+Belize,3,344,0.87%,6.86
+Somalia,3,320,0.94%,6.01
+St. Lucia,3,313,0.96%,6.68
+Guernsey,3,295,1.02%,6.32
+Cuba,3,267,1.12%,7.3
+Suriname,3,193,1.55%,6.71
+Seychelles,3,146,2.05%,6.54
+Mozambique,3,145,2.07%,7.45
+Tanzania,2,912,0.22%,6.84
+Kazakhstan,2,790,0.25%,7.86
+Brunei,2,669,0.3%,6.32
+Palestine,2,605,0.33%,5.94
+Libya,2,598,0.33%,6.06
+Guatemala,2,516,0.39%,7.04
+Namibia,2,455,0.44%,7.02
+Fiji,2,398,0.5%,6.57
+Mongolia,2,379,0.53%,5.77
+Honduras,2,339,0.59%,7.64
+Paraguay,2,272,0.74%,10.86
+Montenegro,2,216,0.93%,5.99
+U.S. Virgin Islands,2,171,1.17%,6.39
+Aruba,2,156,1.28%,6.8
+Curaçao,2,122,1.64%,6.68
+Congo - Kinshasa,2,94,2.13%,6.88
+Bolivia,1,348,0.29%,9.09
+El Salvador,1,316,0.32%,6.85
+Bhutan,1,290,0.34%,6.49
+Moldova,1,278,0.36%,5.47
+Grenada,1,254,0.39%,6.64
+Kyrgyzstan,1,211,0.47%,5.88
+St. Kitts & Nevis,1,178,0.56%,6.49
+Swaziland,1,173,0.58%,6.8
+St. Vincent & Grenadines,1,168,0.6%,6.84
+Gibraltar,1,147,0.68%,6.6
+Sierra Leone,1,131,0.76%,6.49
+South Sudan,1,108,0.93%,6.94
+Angola,1,97,1.03%,7.99
+Dominica,1,96,1.04%,5.94
+Bermuda,1,91,1.1%,5.97
+Sint Maarten,1,86,1.16%,6.67
+Cayman Islands,1,70,1.43%,6.47
+Benin,1,58,1.72%,9.93
+Gabon,1,51,1.96%,8.37
+Turks & Caicos Islands,1,31,3.23%,6.52
+Martinique,1,20,5%,4.55
+Marshall Islands,1,19,5.26%,4.79
+Svalbard & Jan Mayen,1,3,33.33%,8.67
+Uruguay,0,351,0%,7.61
+Kosovo,0,345,0%,6.65
+Afghanistan,0,316,0%,6.16
+Rwanda,0,258,0%,6.36
+Macau,0,236,0%,6.06
+Antigua & Barbuda,0,187,0%,6.99
+Liberia,0,162,0%,6.35
+Nicaragua,0,150,0%,7.37
+Gambia,0,141,0%,6.9
+Lesotho,0,133,0%,6.39
+Côte d’Ivoire,0,122,0%,8.89
+Senegal,0,120,0%,8.98
+Northern Mariana Islands,0,117,0%,6.6
+Laos,0,102,0%,6.2
+Madagascar,0,82,0%,6.12
+Tajikistan,0,79,0%,6.1
+Haiti,0,75,0%,10.21
+Greenland,0,67,0%,7.06
+Faroe Islands,0,59,0%,6.46
+Turkmenistan,0,57,0%,4.65
+Togo,0,51,0%,14.8
+Vanuatu,0,48,0%,6.81
+Burkina Faso,0,45,0%,12.53
+Mauritania,0,41,0%,8.76
+American Samoa,0,38,0%,5.29
+Réunion,0,38,0%,6.13
+Guinea,0,38,0%,6.42
+Cape Verde,0,37,0%,8.81
+Djibouti,0,33,0%,6.21
+Unknown Region,0,33,0%,8.79
+Palau,0,32,0%,5.75
+Samoa,0,31,0%,6.1
+Solomon Islands,0,30,0%,7.53
+Congo - Brazzaville,0,29,0%,9.79
+Nauru,0,27,0%,6.67
+Micronesia,0,26,0%,6.88
+Mali,0,26,0%,10.27
+Andorra,0,25,0%,5.04
+Caribbean Netherlands,0,25,0%,5.08
+Western Sahara,0,22,0%,10.14
+Burundi,0,21,0%,4.67
+British Virgin Islands,0,21,0%,8.1
+Åland Islands,0,19,0%,5.21
+Guadeloupe,0,18,0%,6.94
+Cook Islands,0,17,0%,7.53
+Timor-Leste,0,16,0%,5.25
+French Polynesia,0,16,0%,5.62
+Tonga,0,16,0%,6.25
+Chad,0,16,0%,6.69
+Anguilla,0,16,0%,7.19
+St. Martin,0,15,0%,7.27
+Niger,0,13,0%,11.23
+St. Helena,0,12,0%,5
+Liechtenstein,0,11,0%,5.82
+Monaco,0,10,0%,5
+New Caledonia,0,10,0%,5.7
+Equatorial Guinea,0,10,0%,7.2
+Central African Republic,0,9,0%,5.89
+Comoros,0,8,0%,3.75
+French Guiana,0,8,0%,5.5
+Kiribati,0,7,0%,7.29
+San Marino,0,6,0%,3.33
+St. Pierre & Miquelon,0,4,0%,3.5
+Guinea-Bissau,0,4,0%,4
+St. Barthélemy,0,3,0%,4.33
+Montserrat,0,3,0%,8
+Norfolk Island,0,2,0%,2
+North Korea,0,2,0%,3
+British Indian Ocean Territory,0,2,0%,4
+Mayotte,0,2,0%,6
+São Tomé & Príncipe,0,2,0%,6
+Falkland Islands (Islas Malvinas),0,2,0%,7
+Antarctica,0,2,0%,7.5
+Tuvalu,0,2,0%,11
+U.S. Outlying Islands,0,1,0%,1
+Eritrea,0,1,0%,5

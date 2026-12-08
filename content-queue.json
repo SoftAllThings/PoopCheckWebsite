@@ -1,6 +1,34 @@
 {
   "$comment": "Topic backlog for the autonomous blog-writer agent. See .claude/agents/blog-writer.md. Agent pops from pending[] by priority (desc) then insertion order. Moves picked topics to published[]. Hand-edit freely.",
-  "pending": [],
+  "pending": [
+    {
+      "slug": "light-brown-vs-dark-brown-poop",
+      "priority": 9,
+      "title": "Light Brown vs Dark Brown Poop: What the Shade Means",
+      "primary_keyword": "light brown poop",
+      "category": "stool-analysis",
+      "include_svg": false,
+      "notes": "Gate (b), appearance topic. Search Console 6 Sep to 5 Dec 2026 (docs/search-console/2026-12-08/Queries.csv): 'light brown poop pictures' 85 clicks at position 2.5, 'dark brown poop pictures' 67 clicks at 2.6, 'dark brown poop' 1,488 impressions at 9.4, 'light brown poop' 377 at 12.6, plus 'dark brown poop vs black poop' and 'is light brown poop normal'. No post covers brown shades. Cover: the normal brown range and why stool is brown, what shifts it lighter or darker (transit time, diet, iron, bismuth), where dark brown ends and black or tarry begins, where light brown ends and pale or clay begins. Link to /poop-color-chart/#light-brown-tan and /poop-color-chart/#dark-brown, and to black-stool-causes and pale-stool-causes-and-when-to-worry. Keep 'pictures' out of the title."
+    },
+    {
+      "slug": "seeds-in-poop",
+      "priority": 8,
+      "title": "Seeds in Poop: Why They Show Up, Even If You Did Not Eat Any",
+      "primary_keyword": "seeds in poop",
+      "category": "stool-analysis",
+      "include_svg": false,
+      "notes": "Gate (b), appearance topic. Search Console 6 Sep to 5 Dec 2026: 'seeds in poop but didn t eat seeds' 1,014 impressions at position 8.0, 'seeds in poop' 609 at 7.4, 'sesame seeds in poop' 416 at 5.8, 'sesame seeds in poop but haven t eaten' 256, 'tomato skin in poop' 374, plus pumpkin seed and 'undigested seeds in stool' variants. All of it currently lands on undigested-food-in-stool, which answers it in one paragraph. Cover: why seeds and skins pass whole, what looks like seeds but is not (pill casings, undigested fibre, mucus), and the look-alikes that do need a doctor, with sources. Link to and from undigested-food-in-stool; do not repeat its content."
+    },
+    {
+      "slug": "red-stool-causes",
+      "priority": 7,
+      "title": "Red Stool: Food, Blood, and How to Tell the Difference",
+      "primary_keyword": "red stool",
+      "category": "stool-analysis",
+      "include_svg": false,
+      "notes": "Gate (b), appearance topic. Red is the one colour on /poop-color-chart/ with no post of its own (black, yellow, orange, pale and green have one). Cover: foods and medicines that turn stool red, how bright red differs from dark red or maroon, and the signs that mean see a doctor promptly. This is the most YMYL post in the colour set: every medical claim cites a major institution, the red flags come before the reassurance, and nothing reads as a diagnosis. Link to /poop-color-chart/#red and black-stool-causes."
+    }
+  ],
   "published": [
     { "slug": "bristol-stool-chart-types-explained", "source": "seed" },
     { "slug": "do-i-have-colon-cancer", "source": "seed" },

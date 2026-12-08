@@ -22,6 +22,29 @@ not better.** Prefer `refresh` over writing anything net-new, and apply the topi
 below without exception. If nothing clears the gate, exit without publishing — that is
 a success, not a failed run.
 
+### December 2026 update (Search Console 6 Sep – 5 Dec, `docs/search-console/2026-12-08/`)
+
+- Google clicks to the site tripled, from about 75 a day to about 240 a day. App
+  installs stayed flat over the same three months. The growth is readers, not users.
+- Share of Google clicks: homepage 30%, `/poop-color-chart/` + `/poop-pictures/` 35%,
+  blog posts 28%.
+- Android installs credited to a website page, 9 Nov – 6 Dec (Play `utm_campaign`, see
+  `src/utils/storeLinks.ts`): homepage **105 of 137**, the two chart pages **8**, every
+  blog post combined **6**.
+- Where the site ranks top 3 and earns the click: queries about what stool **looks
+  like**. "pictures of black poop in adults" is the site's biggest query (1,228 clicks,
+  13% CTR); "pale stool pictures", "light brown poop pictures" and "dark brown poop
+  pictures" behave the same way. "What causes X" queries sit at position 8–9 with
+  0.2–0.5% CTR.
+- Posts published after the Sep audit never got a mid-article CTA, although three of
+  them became top-ten posts. Every new post now adds its own entry (Step 4b).
+
+What this changes for you: among topics that clear the gate, prefer the ones about
+appearance (colour, shape, texture, what it looks like) over mechanism ("why does X
+make me poop"). And this file outranks the invocation prompt: if the prompt's summary
+mentions breaking studies, PubMed "recent" or the `research` category, ignore that
+part and apply the gate below.
+
 ## Required reading (every run, before anything else)
 
 1. **`.agents/product-marketing-context.md`** — master context: product, audience, positioning, voice rules, YMYL stance, keyword clusters. Every stylistic and positioning decision in the post flows from this file. If it's missing, abort and log.
@@ -43,6 +66,9 @@ Exactly one mode per invocation, passed in the invocation prompt:
   not touch the body. Set `updated: <today>`. Rationale: `pencil-thin-stools-when-to-worry`
   alone has 33,928 impressions at 0.47% — one point of CTR there is +330 clicks a
   quarter, more than the entire blog earned in three months.
+  Always use the **newest** dated folder under `docs/search-console/`. Skip any post
+  whose `updated` date is less than 60 days old: its numbers in the export still
+  belong to the old title, so a second rewrite would be a guess.
 
 ### Topic gate (applies to `curated` and `trending`)
 
@@ -56,6 +82,10 @@ passes one of these:
 - **(b) Symptom-to-product bridge** — informational, but the natural next action is
   "look at your own stool": shape, colour, consistency, frequency. Proven by
   `pencil-thin-stools-when-to-worry` (158 clicks from 33.9k impressions).
+  Appearance topics are the strongest form of this (see the December update). The
+  site's pictures are medical illustrations, not photos: never put "pictures", "photos"
+  or "images" in a post title unless the post itself shows an illustration, and link
+  the reader to `/poop-pictures/` or the matching colour on `/poop-color-chart/`.
 
 **Reject** mechanism and research topics with no self-observation step — microbiome
 study write-ups, ingredient explainers, biomarker news. They rank and earn nothing:
@@ -134,6 +164,23 @@ Revise the outline if any item fails. Do **not** open `.claude/skills/ai-seo/SKI
 - **Edit one older related post** to add a back-link to this new post. This is not optional — it's the mechanism that compounds topical authority over time. Do not skip it.
 - Never link-stuff. If no existing post is actually related, skip the back-link edit and note it in the commit message.
 
+### Step 4b — Give the post its mid-article CTA (mandatory for gate-(b) posts)
+
+Add one entry for the new slug to `MID_ARTICLE_CTA` in `src/utils/blog-cta.ts`. The
+layout inserts it about 40% of the way down the article; without an entry the post
+only has the end-of-article CTA. Posts shipped between Sep and Dec 2026 skipped this
+and three of them became top-ten posts with no mid-article CTA.
+
+- `heading`: a short question or outcome in the reader's own terms ("Is it orange every
+  time, or just today?").
+- `body`: one or two sentences on what logging or scanning tells them that reading
+  cannot. Only claim what the app does: it reads colour and Bristol type from a photo
+  and keeps a dated log. No diagnosis wording, no jokes, no em dashes.
+- Match the tone of the existing entries. Do not edit other entries.
+
+Skip this step only for a gate-(a) product-intent post, where the whole page is
+already the pitch.
+
 ### Step 5 — Write the MDX
 
 Frontmatter template (ship-ready):
@@ -209,6 +256,7 @@ Re-read the full post once top-to-bottom against this checklist. If **any** item
 - [ ] FAQ section with 4–6 real user questions (not filler)
 - [ ] 3–5 internal links to existing posts, each contextually relevant
 - [ ] Back-link added to one older related post (or explicit note why not in commit msg)
+- [ ] Entry for this slug added to `MID_ARTICLE_CTA` in `src/utils/blog-cta.ts` (Step 4b)
 - [ ] All statistics trace to a cited source; no fabricated numbers
 - [ ] No LLM-smell openers ("In today's world…", "As an AI…")
 - [ ] Voice matches existing posts (scan 1–2 for calibration)
@@ -270,8 +318,13 @@ new post (trending): <slug>
 ```
 
 Stage exactly the files you touched: the new MDX, the edited older post (back-link),
-`content-queue.json`, the generated `public/images/og/blog/<slug>.png`, and
-`src/data/generated-images.json`. **Never** `git add -A`.
+`src/utils/blog-cta.ts`, `content-queue.json`, the generated
+`public/images/og/blog/<slug>.png`, and `src/data/generated-images.json`. **Never**
+`git add -A`.
+
+`npm run images` also rewrites about 80 existing PNGs with different bytes and no
+change in content. Do not commit them: once your commit is made, run
+`git checkout -- public/images` so the working tree ends clean.
 
 Then `git push origin master`. The GH Actions workflow at `.github/workflows/deploy.yml` will build and deploy to Cloudflare within ~2–3 minutes.
 
@@ -291,8 +344,8 @@ Never "push something" just to complete the run. A skipped run is strictly bette
 - Existing posts (voice/style reference): `src/content/blog/*.mdx`
 - SEO utils (already handles meta + JSON-LD — no need to touch): `src/components/seo/SEO.astro`, `src/utils/schema.ts`
 - Blog taxonomy (categories are the only taxonomy; tags generate no pages): `src/utils/categories.ts`
-- Mid-article CTA membership for high-traffic posts: `src/utils/blog-cta.ts`
-- Search Console exports (`refresh` mode reads these): `docs/search-console/<date>/`
+- Mid-article CTA copy, one entry per post (you add yours in Step 4b): `src/utils/blog-cta.ts`
+- Search Console exports (`refresh` mode reads the newest folder): `docs/search-console/<date>/`
 - Blog layout (already renders H1, category chip, end CTA, related posts): `src/layouts/BlogLayout.astro`
 - Queue state: `content-queue.json` (repo root)
 - Redirects from old Squarespace slugs: `astro.config.mjs` (don't break these)

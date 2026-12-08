@@ -2,6 +2,7 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
 import EmbedChart from '../components/seo/EmbedChart.astro';
+import AppCTA from '../components/mdx/AppCTA.astro';
 import { articleSchema, breadcrumbSchema, faqSchema } from '../utils/schema';
 import { getCanonicalUrl, SITE } from '../utils/seo';
 import colorData from '../data/stool-colors.json';
@@ -97,6 +98,18 @@ const schema = [
         creditPath="/poop-color-chart/"
         eager={true}
         printable={{ src: PRINT.src, width: PRINT.width, height: PRINT.height }}
+      />
+
+      {/*
+        Dec 2026: this page and /poop-pictures/ take 35% of the site's Google
+        clicks but sent 8 of 137 website-attributed Android installs in four
+        weeks. Their only CTA sat below the FAQ. This one sits right under the
+        chart, where the reader has just tried to match their own stool to a swatch.
+      */}
+      <AppCTA
+        heading="Not sure which colour yours is?"
+        body="Matching by eye against a chart is hard. PoopCheck reads the colour and Bristol type from a photo, and keeps a dated log you can show a doctor."
+        location="chart_top"
       />
 
       <h2 class="text-2xl font-bold mb-6 mt-16">Every stool color, explained</h2>

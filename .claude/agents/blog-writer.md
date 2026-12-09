@@ -56,7 +56,7 @@ That's it. Do **not** open other skill files — the AIO and copy-editing rules 
 
 Exactly one mode per invocation, passed in the invocation prompt:
 
-- **`curated`** — pick the next topic from `content-queue.json` (`pending[]`, highest `priority` first, FIFO within a priority level). An item with `"type": "app-update"` is an app update post: it follows **App update posts** below, starting with its store gate.
+- **`curated`** — pick the next topic from `content-queue.json` (`pending[]`, highest `priority` first, FIFO within a priority level). An item with `"type": "app-update"` is an app update post: it follows **App update posts** below.
 - **`trending`** — skip the queue. Use `WebSearch` to find rising gut-health / stool-analysis / digestive-health queries from the last ~30 days (try queries like *"trending gut health questions 2026"*, *"google trends gut health"*, *"reddit r/ibs top posts month"*). Pick the strongest candidate that (a) is not already in `published[]`, (b) fits one of the site's 7 categories, (c) has real search intent behind it.
 
 - **`refresh`** — **preferred mode.** Write no new post. Pick a page from
@@ -96,10 +96,13 @@ If you cannot confidently pick a topic that clears the gate, **do not push**. Ex
 
 ## App update posts (queue items with `"type": "app-update"`)
 
-When a feature reaches the public app, the release session in the app repo adds an item
-to `pending[]` (its side of this is the app repo's `.claude/rules/whats-new.md`).
-`curated` mode picks it like any other item, by priority, but the post follows this
-section **instead of** the topic gate, Step 2 (research), Step 4b (mid-article CTA) and
+Every feature an app release ships gets a short post **on the day of the release**,
+not once the stores show it (owner's call, 2026-12-09: "not public right now, things we
+are deploying right now"). The release session in the app repo normally writes and
+publishes these posts itself, following this section (its side is the app repo's
+`.claude/rules/whats-new.md`). When it could not, it leaves an item in `pending[]`:
+`curated` mode picks it like any other item, by priority, and publishes it on that run.
+Either way the post follows this section **instead of** the topic gate, Step 2 (research), Step 4b (mid-article CTA) and
 the 1200–1500 word target. Everything else still applies: schema, slug, voice,
 images, build, queue, commit and push. Step 7's self-review applies as changed in 5
 below.
@@ -138,24 +141,23 @@ to look like an article.
 
 - `changelog_id`: the entry's `id` in the app's `src/constants/CHANGELOG.ts`. One post
   per id, ever. If `published[]` already holds that id, delete the item and move on.
-- `min_version`: the first public app version that has the feature.
+  Every `new` and `improved` entry of a release gets a post; a `fixed` entry never does.
+- `min_version`: the app version the feature ships in. The post names it.
 - `facts`: the only source for what the app does (see 2 below).
 - `screenshots`, `related_posts`, `feature_page`: optional.
 
-### 1. Store gate (before anything else)
+### 1. Publish with the release, and say it is rolling out
 
-Read the public App Store version:
-`curl -s 'https://itunes.apple.com/lookup?bundleId=com.softallthings.poopcheck'` (or
-WebFetch the same URL) and take `results[0].version`. Compare it with `min_version`
-part by part, as numbers (`174.0` is newer than `99.9`).
+Do not wait for the stores. The post goes out on release day, when the version may
+still be in App Review or rolling out, so word availability exactly like this:
 
-- **Lower, or the lookup fails:** the feature is not public. Leave the item in
-  `pending[]` exactly as it is and pick the next item as if this one were not there.
-  A tester build or a version waiting for App Review is not public, and a post about
-  a feature readers cannot get is worse than no post.
-- **Equal or higher:** write the post.
+- "comes with version `<min_version>`, which is rolling out on the App Store and Google
+  Play in `<month year>`", and in the first step "If you do not see it yet, the update
+  has not reached your phone."
+- Never write that the feature is already in the stores, and never give a release date,
+  unless `facts[]` says so.
 
-Skip an item that has a `blocked` field the same way, until a person removes the field.
+Skip an item that has a `blocked` field until a person removes the field.
 
 ### 2. Facts come from the item and nowhere else
 
@@ -197,9 +199,15 @@ Skip an item that has a `blocked` field the same way, until a person removes the
   and never set `image:` in the frontmatter. No screenshots listed: publish without.
 - **Links:** two to four in all, from `related_posts` and `feature_page`. Nothing forced.
 - **Frontmatter:** `category: "app-updates"`, `tags: []`.
+- **Several update posts on one day:** give each `date` a time, a minute apart, with the
+  release's main feature latest (`date: 2026-12-09T21:02:00Z`). Posts that share a bare
+  date sort in no particular order, and the homepage block and the blog page would not
+  lead with the main feature.
 
-Reference posts, the first two written this way: `poop-tracker-app-languages.mdx` and
-`period-blood-in-stool-scan.mdx`.
+Reference posts: `poop-tracker-streaks.mdx`, `how-to-take-a-stool-photo.mdx` and
+`poop-tracker-dark-mode.mdx` (written on release day, with the rolling-out wording), and
+`poop-tracker-app-languages.mdx` and `period-blood-in-stool-scan.mdx` (written after
+their version was public).
 
 ### 4. Keep the rest of the site current (same commit)
 
@@ -220,7 +228,7 @@ Step 7's. Then check three more things, and do not publish if one fails:
 
 - [ ] Every statement about the app traces to a line in `facts[]`
 - [ ] The title has no version number and none of "update", "release", "what's new"
-- [ ] The store gate passed in this run
+- [ ] Availability is worded as rolling out with the version, not as already in the stores
 
 Move the item to `published[]` with today's date as `published_at`, keeping `type` and
 `changelog_id` and dropping the rest. Commit as `new post (update): <slug>`. Stage
@@ -472,7 +480,7 @@ next run publishes it. Never force-push.
 - **Research thin** (< 3 usable sources): abort, don't publish. Log the topic as skipped.
 - **Build fails after self-review**: attempt one fix. If still failing, abort: `git restore .` and exit.
 - **Slug collision with an existing post**: either change the slug (prefer, if the topic is distinct) or abort (if it's the same topic).
-- **Queue empty in curated mode**: log that the queue is empty and exit without publishing. The user will reseed it. A queue that holds only app update items waiting at their store gate, or `blocked`, counts as empty.
+- **Queue empty in curated mode**: log that the queue is empty and exit without publishing. The user will reseed it. A queue that holds only `blocked` app update items counts as empty.
 - **Network / search errors**: retry once; if still failing, abort.
 
 Never "push something" just to complete the run. A skipped run is strictly better than a low-quality post — low-quality mass content is an SEO *penalty*, not a win.

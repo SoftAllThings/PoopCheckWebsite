@@ -90,7 +90,9 @@
     { "slug": "pale-stool-causes-and-when-to-worry", "published_at": "2026-11-22", "source": "trending" },
     { "slug": "period-poop-why-it-happens", "published_at": "2026-11-29", "source": "trending" },
     { "slug": "why-does-alcohol-make-me-poop", "published_at": "2026-12-06", "source": "trending" },
-    { "slug": "light-brown-vs-dark-brown-poop", "published_at": "2026-12-09", "source": "curated" }
+    { "slug": "light-brown-vs-dark-brown-poop", "published_at": "2026-12-09", "source": "curated" },
+    { "slug": "poop-tracker-app-languages", "published_at": "2026-12-09", "source": "curated", "type": "app-update", "changelog_id": "app_languages" },
+    { "slug": "period-blood-in-stool-scan", "published_at": "2026-12-09", "source": "curated", "type": "app-update", "changelog_id": "period_scans" }
   ],
   "trending_candidates": []
 }

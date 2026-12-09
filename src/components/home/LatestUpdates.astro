@@ -1,0 +1,72 @@
+---
+// "What's new in the app": the newest app-update posts, on the homepage and
+// on /features/. It fills itself from the blog collection, so the blog writer
+// never edits those two pages.
+//
+// It sits below the feature grid, not in the hero: the hero's store buttons
+// are where the homepage's installs come from, and a link there would send
+// visitors to a blog post instead.
+//
+// Renders nothing when no update is recent, so a quiet stretch never leaves
+// old dates on the homepage.
+import { getCollection } from 'astro:content';
+
+const MAX_UPDATES = 3;
+const MAX_AGE_DAYS = 180;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Literal class names per card count: Tailwind only keeps classes it can read here. */
+const GRID_BY_COUNT: Record<number, string> = {
+  1: 'max-w-xl',
+  2: 'md:grid-cols-2 max-w-4xl',
+  3: 'md:grid-cols-3',
+};
+
+const oldestShown = Date.now() - MAX_AGE_DAYS * DAY_MS;
+
+const updates = (
+  await getCollection('blog', ({ data }) => !data.draft && data.category === 'app-updates')
+)
+  .filter((post) => post.data.date.getTime() >= oldestShown)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, MAX_UPDATES);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+{updates.length > 0 && (
+  <section id="whats-new" class="py-12 md:py-16">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <p class="text-[var(--color-primary)] font-semibold text-sm uppercase tracking-wider mb-3">What's new</p>
+        <h2 class="text-3xl md:text-4xl font-bold">New in the app</h2>
+      </div>
+
+      <div class:list={['grid grid-cols-1 gap-6 mx-auto', GRID_BY_COUNT[updates.length]]}>
+        {updates.map((post) => (
+          <article class="group relative gradient-border p-6 hover:bg-[var(--color-elevated)] transition-colors">
+            <time datetime={post.data.date.toISOString()} class="text-xs text-[var(--color-text-muted)]">
+              {formatDate(post.data.date)}
+            </time>
+            <h3 class="mt-2 text-lg font-semibold group-hover:text-[var(--color-primary)] transition-colors">
+              <a href={`/poopcheck-blog/${post.id}/`} class="after:absolute after:inset-0">
+                {post.data.title}
+              </a>
+            </h3>
+            <p class="mt-2 text-sm text-[var(--color-text-muted)] leading-relaxed">{post.data.description}</p>
+          </article>
+        ))}
+      </div>
+
+      <p class="mt-8 text-center">
+        <a
+          href="/poopcheck-blog/category/app-updates/"
+          class="text-sm font-semibold text-[var(--color-primary)] hover:underline"
+        >
+          All app updates
+        </a>
+      </p>
+    </div>
+  </section>
+)}

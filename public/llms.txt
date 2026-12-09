@@ -13,6 +13,11 @@ PoopCheck uses computer vision and AI to analyze stool photos using the Bristol 
 - [Demo](https://poopcheck.app/demo/): Try AI stool analysis online
 - [Download](https://poopcheck.app/download/): Download for iOS and Android
 
+## What's New in the App
+
+- [Period Blood in a Stool Photo: How PoopCheck Handles It](https://poopcheck.app/poopcheck-blog/period-blood-in-stool-scan/): Since version 171.0 (2 December 2026) every scan asks "Are you on your period?"; after a Yes, blood and a red colour are not counted on that scan.
+- [Poop Tracker App in 37 Languages, From Spanish to Hindi](https://poopcheck.app/poopcheck-blog/poop-tracker-app-languages/): Since version 171.0 (2 December 2026) the app, scan results and SOFTai replies follow the phone's language, in 37 languages, free for everyone.
+
 ## For Businesses & Developers
 
 PoopCheck licenses the technology behind the app. There is no other publicly

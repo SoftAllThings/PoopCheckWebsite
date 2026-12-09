@@ -155,9 +155,9 @@ export default defineConfig({
     // a dynamic source onto one static destination, so the wildcard rule that
     // retires them is appended to _redirects in scripts/patch-wrangler.mjs.
 
-    // /category/app-updates/ had zero posts; categories now derive from real
-    // post counts, so the route no longer generates it.
-    '/poopcheck-blog/category/app-updates': '/poopcheck-blog/',
+    // /category/app-updates/ redirected to the blog while it had zero posts.
+    // It has posts since Dec 2026 (the blog writer's app update posts), so the
+    // redirect is gone: a redirect here would win over the real page.
   },
 
   vite: {

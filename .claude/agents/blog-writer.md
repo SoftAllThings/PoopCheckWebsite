@@ -56,7 +56,7 @@ That's it. Do **not** open other skill files — the AIO and copy-editing rules 
 
 Exactly one mode per invocation, passed in the invocation prompt:
 
-- **`curated`** — pick the next topic from `content-queue.json` (`pending[]`, highest `priority` first, FIFO within a priority level).
+- **`curated`** — pick the next topic from `content-queue.json` (`pending[]`, highest `priority` first, FIFO within a priority level). An item with `"type": "app-update"` is an app update post: it follows **App update posts** below, starting with its store gate.
 - **`trending`** — skip the queue. Use `WebSearch` to find rising gut-health / stool-analysis / digestive-health queries from the last ~30 days (try queries like *"trending gut health questions 2026"*, *"google trends gut health"*, *"reddit r/ibs top posts month"*). Pick the strongest candidate that (a) is not already in `published[]`, (b) fits one of the site's 7 categories, (c) has real search intent behind it.
 
 - **`refresh`** — **preferred mode.** Write no new post. Pick a page from
@@ -70,7 +70,7 @@ Exactly one mode per invocation, passed in the invocation prompt:
   whose `updated` date is less than 60 days old: its numbers in the export still
   belong to the old title, so a second rewrite would be a guess.
 
-### Topic gate (applies to `curated` and `trending`)
+### Topic gate (applies to `curated` and `trending`; app update posts are exempt)
 
 Before committing to any net-new topic, classify the primary query. Ship only if it
 passes one of these:
@@ -93,6 +93,139 @@ study write-ups, ingredient explainers, biomarker news. They rank and earn nothi
 impressions; `do-colonics-work` at position 9.2 with **0 clicks** from 795.
 
 If you cannot confidently pick a topic that clears the gate, **do not push**. Exit cleanly with a short log message.
+
+## App update posts (queue items with `"type": "app-update"`)
+
+When a feature reaches the public app, the release session in the app repo adds an item
+to `pending[]` (its side of this is the app repo's `.claude/rules/whats-new.md`).
+`curated` mode picks it like any other item, by priority, but the post follows this
+section **instead of** the topic gate, Step 2 (research), Step 4b (mid-article CTA) and
+the 1200–1500 word target. Everything else still applies: schema, slug, voice,
+images, build, queue, commit and push. Step 7's self-review applies as changed in 5
+below.
+
+Expect little search traffic from these posts. Nobody searches for release notes, and
+every blog post combined brought 6 of the website's 137 Android installs in the four
+weeks to 6 Dec 2026. They exist so that the site, Google and AI assistants hold
+current, exact facts about what the app does. Keep them short and exact. Never pad one
+to look like an article.
+
+### The item
+
+```json
+{
+  "type": "app-update",
+  "changelog_id": "streaks",
+  "min_version": "174.0",
+  "priority": 10,
+  "slug": "poop-tracker-streaks",
+  "title": "Poop Tracker With Streaks: Log Every Day in PoopCheck",
+  "primary_keyword": "poop tracker streak",
+  "category": "app-updates",
+  "facts": [
+    "What the user can now do, one sentence per fact.",
+    "Since which version and date, and who gets it: free or Premium, iPhone and Android.",
+    "Where it is in the app, step by step.",
+    "What it does not do."
+  ],
+  "screenshots": [
+    { "src": "/images/updates/streaks/calendar.png", "alt": "...", "caption": "..." }
+  ],
+  "related_posts": ["slug-of-an-existing-post"],
+  "feature_page": "/features/poop-tracking/"
+}
+```
+
+- `changelog_id`: the entry's `id` in the app's `src/constants/CHANGELOG.ts`. One post
+  per id, ever. If `published[]` already holds that id, delete the item and move on.
+- `min_version`: the first public app version that has the feature.
+- `facts`: the only source for what the app does (see 2 below).
+- `screenshots`, `related_posts`, `feature_page`: optional.
+
+### 1. Store gate (before anything else)
+
+Read the public App Store version:
+`curl -s 'https://itunes.apple.com/lookup?bundleId=com.softallthings.poopcheck'` (or
+WebFetch the same URL) and take `results[0].version`. Compare it with `min_version`
+part by part, as numbers (`174.0` is newer than `99.9`).
+
+- **Lower, or the lookup fails:** the feature is not public. Leave the item in
+  `pending[]` exactly as it is and pick the next item as if this one were not there.
+  A tester build or a version waiting for App Review is not public, and a post about
+  a feature readers cannot get is worse than no post.
+- **Equal or higher:** write the post.
+
+Skip an item that has a `blocked` field the same way, until a person removes the field.
+
+### 2. Facts come from the item and nowhere else
+
+- `facts[]` is the complete list of what you may say the app does. It was written from
+  the app's code on the day of the release. Add nothing to it: no capability, number,
+  price, platform, date or availability that is not there, whether it comes from other
+  posts, the marketing context, the store pages or what seems likely.
+- Do not research. No WebSearch and no Sources section. If a sentence would need a
+  health claim, leave the claim out and link the existing post that covers it. The one
+  health line always allowed: telling the reader to see a doctor about a red flag the
+  facts mention.
+- No diagnosis wording. The app reads, logs, shows and asks. It never detects,
+  diagnoses or rules out a condition.
+- If `facts` cannot carry 300 words, do not stretch it. Add
+  `"blocked": "<what is missing>"` to the item, commit only `content-queue.json` as
+  `hold update: <slug>`, push, and go on to the next item.
+
+### 3. Shape of the post
+
+- **400–700 words.**
+- **Title:** what someone would type to find an app that does this ("Poop Tracker App
+  in 37 Languages"). Never a version number, "update", "release" or "what's new". Use
+  the item's `title` unless it breaks this rule.
+- **Lead:** the first sentence, in bold, says what the reader can now do in PoopCheck.
+  Then since which version and who gets it, when the facts say.
+- **Key takeaways:** three or four one-sentence bullets.
+- **How it works:** numbered steps for where the feature is in the app. One of them
+  carries the post's single `/download/` link (same rule as Step 3: a full sentence,
+  never a store link).
+- **What it does not do,** whenever the facts list a limit. Say it plainly: an update
+  post that hides a limit is the one AI assistants quote wrongly.
+- **FAQ:** three to five questions a user would ask, each answered from the facts.
+- No "bottom line" section, no Sources.
+- **Screenshots:** each `screenshots[]` entry, in order, as
+  `<AppScreenshot src="..." alt="..." caption="..." />`, with
+  `import AppScreenshot from '../../components/mdx/AppScreenshot.astro';` on the line
+  under the frontmatter. Check that each file exists under `public/` first; leave out
+  an entry whose file is missing and say so in the commit message. Use no other image
+  and never set `image:` in the frontmatter. No screenshots listed: publish without.
+- **Links:** two to four in all, from `related_posts` and `feature_page`. Nothing forced.
+- **Frontmatter:** `category: "app-updates"`, `tags: []`.
+
+Reference posts, the first two written this way: `poop-tracker-app-languages.mdx` and
+`period-blood-in-stool-scan.mdx`.
+
+### 4. Keep the rest of the site current (same commit)
+
+- **`public/llms.txt`:** add one line at the top of the `## What's New in the App`
+  list: `- [<title>](https://poopcheck.app/poopcheck-blog/<slug>/): <one sentence from
+  the facts>`. Keep the ten newest lines.
+- **`related_posts`:** in at most two of them, add one sentence that links to the new
+  post, in the paragraph the feature belongs to. Skip a post where it would be forced.
+  Do not set their `updated` date: `refresh` mode reads that date as "the title changed".
+- **Homepage and `/features/`:** nothing to do. They list the three newest update posts
+  on their own (`src/components/home/LatestUpdates.astro`). Never edit those pages.
+
+### 5. Self-review, queue and commit
+
+Run Step 7's checklist with these changes: no Sources section, no `MID_ARTICLE_CTA`
+entry, no back-link requirement, and the FAQ and link counts from 3 above in place of
+Step 7's. Then check three more things, and do not publish if one fails:
+
+- [ ] Every statement about the app traces to a line in `facts[]`
+- [ ] The title has no version number and none of "update", "release", "what's new"
+- [ ] The store gate passed in this run
+
+Move the item to `published[]` with today's date as `published_at`, keeping `type` and
+`changelog_id` and dropping the rest. Commit as `new post (update): <slug>`. Stage
+Step 10's files (there is no `blog-cta.ts` change), plus `public/llms.txt` and any
+related post you edited.
 
 ## Non-negotiable constraints
 
@@ -339,7 +472,7 @@ next run publishes it. Never force-push.
 - **Research thin** (< 3 usable sources): abort, don't publish. Log the topic as skipped.
 - **Build fails after self-review**: attempt one fix. If still failing, abort: `git restore .` and exit.
 - **Slug collision with an existing post**: either change the slug (prefer, if the topic is distinct) or abort (if it's the same topic).
-- **Queue empty in curated mode**: log that the queue is empty and exit without publishing. The user will reseed it.
+- **Queue empty in curated mode**: log that the queue is empty and exit without publishing. The user will reseed it. A queue that holds only app update items waiting at their store gate, or `blocked`, counts as empty.
 - **Network / search errors**: retry once; if still failing, abort.
 
 Never "push something" just to complete the run. A skipped run is strictly better than a low-quality post — low-quality mass content is an SEO *penalty*, not a win.
@@ -351,6 +484,7 @@ Never "push something" just to complete the run. A skipped run is strictly bette
 - SEO utils (already handles meta + JSON-LD — no need to touch): `src/components/seo/SEO.astro`, `src/utils/schema.ts`
 - Blog taxonomy (categories are the only taxonomy; tags generate no pages): `src/utils/categories.ts`
 - Mid-article CTA copy, one entry per post (you add yours in Step 4b): `src/utils/blog-cta.ts`
+- App update posts: screenshot component `src/components/mdx/AppScreenshot.astro`, screenshot files `public/images/updates/<changelog_id>/`, the block that lists them on the homepage and `/features/` `src/components/home/LatestUpdates.astro`, AI-assistant summary `public/llms.txt`
 - Search Console exports (`refresh` mode reads the newest folder): `docs/search-console/<date>/`
 - Blog layout (already renders H1, category chip, end CTA, related posts): `src/layouts/BlogLayout.astro`
 - Queue state: `content-queue.json` (repo root)

@@ -1,0 +1,32 @@
+---
+// One phone screenshot inside an app-update post. Shown at phone width: a
+// screenshot is tall, and at the article column's full width it would push
+// the text two screens down.
+//
+// Files live in public/images/updates/<changelog_id>/ and are put there by
+// the release session in the app repo, never by the blog writer.
+interface Props {
+  /** Site path, e.g. /images/updates/streaks/calendar.png */
+  src: string;
+  /** What the screen shows, for screen readers and image search. */
+  alt: string;
+  caption?: string;
+}
+
+const { src, alt, caption } = Astro.props;
+---
+
+<figure class="not-prose my-8 flex flex-col items-center">
+  <img
+    src={src}
+    alt={alt}
+    class="w-full max-w-[280px] h-auto rounded-3xl border border-[var(--color-border)]"
+    loading="lazy"
+    decoding="async"
+  />
+  {caption && (
+    <figcaption class="mt-3 max-w-sm text-center text-sm text-[var(--color-text-muted)]">
+      {caption}
+    </figcaption>
+  )}
+</figure>

@@ -15,6 +15,9 @@ PoopCheck uses computer vision and AI to analyze stool photos using the Bristol 
 
 ## What's New in the App
 
+- [Poop Tracker With Streaks: Build a Daily Logging Habit](https://poopcheck.app/poopcheck-blog/poop-tracker-streaks/): With version 175.0 (rolling out December 2026) PoopCheck counts a logging streak: one log or a "No poop today" check-in a day keeps it, one empty day is allowed, and milestones earn points and badges. Free for everyone.
+- [How to Take a Good Stool Photo for an AI Scan](https://poopcheck.app/poopcheck-blog/how-to-take-a-stool-photo/): With version 175.0 (rolling out December 2026) the camera has an outline to aim at and a light that stays on while aiming; the scan reads the middle of the photo, and only the user takes the picture.
+- [Dark Mode in a Poop Tracker App: One Tap From the Dashboard](https://poopcheck.app/poopcheck-blog/poop-tracker-dark-mode/): Dark Mode is part of PoopCheck Premium since November 2026; with version 175.0 (rolling out December 2026) it can be switched from the dashboard, next to SOFTai Chat.
 - [Period Blood in a Stool Photo: How PoopCheck Handles It](https://poopcheck.app/poopcheck-blog/period-blood-in-stool-scan/): Since version 171.0 (2 December 2026) every scan asks "Are you on your period?"; after a Yes, blood and a red colour are not counted on that scan.
 - [Poop Tracker App in 37 Languages, From Spanish to Hindi](https://poopcheck.app/poopcheck-blog/poop-tracker-app-languages/): Since version 171.0 (2 December 2026) the app, scan results and SOFTai replies follow the phone's language, in 37 languages, free for everyone.
 

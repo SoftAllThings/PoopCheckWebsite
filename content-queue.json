@@ -2,34 +2,6 @@
   "$comment": "Topic backlog for the autonomous blog-writer agent. See .claude/agents/blog-writer.md. Agent pops from pending[] by priority (desc) then insertion order. Moves picked topics to published[]. Hand-edit freely.",
   "pending": [
     {
-      "type": "app-update",
-      "changelog_id": "streaks",
-      "min_version": "175.0",
-      "priority": 10,
-      "slug": "poop-tracker-streaks",
-      "title": "Poop Tracker With Streaks: Build a Daily Logging Habit",
-      "primary_keyword": "poop tracker streak",
-      "category": "app-updates",
-      "facts": [
-        "Streaks are in PoopCheck from version 175.0, on iPhone and Android, and they are free for everyone.",
-        "A day counts when you log at least once: a scan photo, or a tap on \"No poop today\" when nothing happened. Both count the same.",
-        "One empty day does not break a streak, because going every other day is a normal rhythm. Two empty days in a row end it.",
-        "When a streak ends, the points and badges you earned stay.",
-        "The streak shows in the Streaks section of the dashboard and on the calendar, where a line runs through the days of a streak.",
-        "On the calendar each log adds an arc to its day, up to three arcs.",
-        "Only the first three logs of a day earn points. A fourth log earns none: going more often is never what the app rewards.",
-        "Streak milestones earn extra points: at 2, 3, 5, 7, 14, 21, 30, 60 and 100 days, and after that every 50 days.",
-        "The streak badge turns mint after 3 days, steel after a week and gold after a month.",
-        "Premium adds two things: one missed day a week is covered automatically, and every point counts double.",
-        "\"How streaks work\", in the Streaks section, explains the rules inside the app.",
-        "What it does not do: a streak counts the days you logged. It says nothing about how healthy a stool is and does not replace reading your scan results."
-      ],
-      "related_posts": [
-        "how-often-should-you-poop-3-shocking-facts-you-need-to-know"
-      ],
-      "feature_page": "/features/poop-tracking/"
-    },
-    {
       "slug": "seeds-in-poop",
       "priority": 8,
       "title": "Seeds in Poop: Why They Show Up, Even If You Did Not Eat Any",
@@ -120,7 +92,10 @@
     { "slug": "why-does-alcohol-make-me-poop", "published_at": "2026-12-06", "source": "trending" },
     { "slug": "light-brown-vs-dark-brown-poop", "published_at": "2026-12-09", "source": "curated" },
     { "slug": "poop-tracker-app-languages", "published_at": "2026-12-09", "source": "curated", "type": "app-update", "changelog_id": "app_languages" },
-    { "slug": "period-blood-in-stool-scan", "published_at": "2026-12-09", "source": "curated", "type": "app-update", "changelog_id": "period_scans" }
+    { "slug": "period-blood-in-stool-scan", "published_at": "2026-12-09", "source": "curated", "type": "app-update", "changelog_id": "period_scans" },
+    { "slug": "poop-tracker-streaks", "published_at": "2026-12-09", "source": "curated", "type": "app-update", "changelog_id": "streaks" },
+    { "slug": "how-to-take-a-stool-photo", "published_at": "2026-12-09", "source": "curated", "type": "app-update", "changelog_id": "camera_photo_guide" },
+    { "slug": "poop-tracker-dark-mode", "published_at": "2026-12-09", "source": "curated", "type": "app-update", "changelog_id": "dark_mode_switch" }
   ],
   "trending_candidates": []
 }

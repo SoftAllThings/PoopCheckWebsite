@@ -328,6 +328,12 @@ change in content. Do not commit them: once your commit is made, run
 
 Then `git push origin master`. The GH Actions workflow at `.github/workflows/deploy.yml` will build and deploy to Cloudflare within ~2–3 minutes.
 
+**If the push is rejected because master moved while you worked** (on Wednesdays the
+programmatic writer pushes at about the same time): run `git pull --rebase origin master`,
+run `npm run build` again, and push once more. If the rebase reports a conflict, run
+`git rebase --abort` and stop without pushing. The topic stays in `pending[]` and the
+next run publishes it. Never force-push.
+
 ## Failure modes — what to do
 
 - **Research thin** (< 3 usable sources): abort, don't publish. Log the topic as skipped.

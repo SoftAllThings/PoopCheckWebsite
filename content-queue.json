@@ -2,15 +2,6 @@
   "$comment": "Topic backlog for the autonomous blog-writer agent. See .claude/agents/blog-writer.md. Agent pops from pending[] by priority (desc) then insertion order. Moves picked topics to published[]. Hand-edit freely.",
   "pending": [
     {
-      "slug": "light-brown-vs-dark-brown-poop",
-      "priority": 9,
-      "title": "Light Brown vs Dark Brown Poop: What the Shade Means",
-      "primary_keyword": "light brown poop",
-      "category": "stool-analysis",
-      "include_svg": false,
-      "notes": "Gate (b), appearance topic. Search Console 6 Sep to 5 Dec 2026 (docs/search-console/2026-12-08/Queries.csv): 'light brown poop pictures' 85 clicks at position 2.5, 'dark brown poop pictures' 67 clicks at 2.6, 'dark brown poop' 1,488 impressions at 9.4, 'light brown poop' 377 at 12.6, plus 'dark brown poop vs black poop' and 'is light brown poop normal'. No post covers brown shades. Cover: the normal brown range and why stool is brown, what shifts it lighter or darker (transit time, diet, iron, bismuth), where dark brown ends and black or tarry begins, where light brown ends and pale or clay begins. Link to /poop-color-chart/#light-brown-tan and /poop-color-chart/#dark-brown, and to black-stool-causes and pale-stool-causes-and-when-to-worry. Keep 'pictures' out of the title."
-    },
-    {
       "slug": "seeds-in-poop",
       "priority": 8,
       "title": "Seeds in Poop: Why They Show Up, Even If You Did Not Eat Any",
@@ -98,7 +89,8 @@
     { "slug": "pebble-poop-what-it-means", "published_at": "2026-11-15", "source": "trending" },
     { "slug": "pale-stool-causes-and-when-to-worry", "published_at": "2026-11-22", "source": "trending" },
     { "slug": "period-poop-why-it-happens", "published_at": "2026-11-29", "source": "trending" },
-    { "slug": "why-does-alcohol-make-me-poop", "published_at": "2026-12-06", "source": "trending" }
+    { "slug": "why-does-alcohol-make-me-poop", "published_at": "2026-12-06", "source": "trending" },
+    { "slug": "light-brown-vs-dark-brown-poop", "published_at": "2026-12-09", "source": "curated" }
   ],
   "trending_candidates": []
 }

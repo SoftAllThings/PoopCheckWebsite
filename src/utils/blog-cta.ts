@@ -111,6 +111,10 @@ export const MID_ARTICLE_CTA: Record<string, { heading: string; body: string }> 
     heading: 'Measure it instead of guessing',
     body: 'If you are changing fiber, water or routine, log the Bristol type each day and see whether anything actually moves.',
   },
+  'light-brown-vs-dark-brown-poop': {
+    heading: 'Is today lighter, or just different from memory?',
+    body: 'Shade is hard to compare from one day to the next without a reference. A dated photo log reads the brown for you and shows whether it is drifting or holding steady.',
+  },
 };
 
 export const hasMidArticleCta = (slug: string): boolean => slug in MID_ARTICLE_CTA;

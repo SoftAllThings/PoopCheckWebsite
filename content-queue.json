@@ -2,15 +2,6 @@
   "$comment": "Topic backlog for the autonomous blog-writer agent. See .claude/agents/blog-writer.md. Agent pops from pending[] by priority (desc) then insertion order. Moves picked topics to published[]. Hand-edit freely.",
   "pending": [
     {
-      "slug": "seeds-in-poop",
-      "priority": 8,
-      "title": "Seeds in Poop: Why They Show Up, Even If You Did Not Eat Any",
-      "primary_keyword": "seeds in poop",
-      "category": "stool-analysis",
-      "include_svg": false,
-      "notes": "Gate (b), appearance topic. Search Console 6 Sep to 5 Dec 2026: 'seeds in poop but didn t eat seeds' 1,014 impressions at position 8.0, 'seeds in poop' 609 at 7.4, 'sesame seeds in poop' 416 at 5.8, 'sesame seeds in poop but haven t eaten' 256, 'tomato skin in poop' 374, plus pumpkin seed and 'undigested seeds in stool' variants. All of it currently lands on undigested-food-in-stool, which answers it in one paragraph. Cover: why seeds and skins pass whole, what looks like seeds but is not (pill casings, undigested fibre, mucus), and the look-alikes that do need a doctor, with sources. Link to and from undigested-food-in-stool; do not repeat its content."
-    },
-    {
       "slug": "red-stool-causes",
       "priority": 7,
       "title": "Red Stool: Food, Blood, and How to Tell the Difference",
@@ -95,7 +86,8 @@
     { "slug": "period-blood-in-stool-scan", "published_at": "2026-12-09", "source": "curated", "type": "app-update", "changelog_id": "period_scans" },
     { "slug": "poop-tracker-streaks", "published_at": "2026-12-09", "source": "curated", "type": "app-update", "changelog_id": "streaks" },
     { "slug": "how-to-take-a-stool-photo", "published_at": "2026-12-09", "source": "curated", "type": "app-update", "changelog_id": "camera_photo_guide" },
-    { "slug": "poop-tracker-dark-mode", "published_at": "2026-12-09", "source": "curated", "type": "app-update", "changelog_id": "dark_mode_switch" }
+    { "slug": "poop-tracker-dark-mode", "published_at": "2026-12-09", "source": "curated", "type": "app-update", "changelog_id": "dark_mode_switch" },
+    { "slug": "seeds-in-poop", "published_at": "2026-12-10", "source": "curated" }
   ],
   "trending_candidates": []
 }

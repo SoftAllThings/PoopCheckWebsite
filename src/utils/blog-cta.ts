@@ -115,6 +115,10 @@ export const MID_ARTICLE_CTA: Record<string, { heading: string; body: string }> 
     heading: 'Is today lighter, or just different from memory?',
     body: 'Shade is hard to compare from one day to the next without a reference. A dated photo log reads the brown for you and shows whether it is drifting or holding steady.',
   },
+  'seeds-in-poop': {
+    heading: 'Seeds every time, or only sometimes?',
+    body: 'Visible seeds now and then are normal fibre. Log a week of bowel movements with a photo and you will see whether this tracks one food or every bathroom trip.',
+  },
 };
 
 export const hasMidArticleCta = (slug: string): boolean => slug in MID_ARTICLE_CTA;

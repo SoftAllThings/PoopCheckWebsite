@@ -386,6 +386,16 @@ The import goes on the line under the frontmatter, the figure after Key takeaway
 
 Posts not about appearance get no picture from this step.
 
+### Header illustrations: a trial, not yours to extend
+
+Since 11 Dec 2026 ten posts carry a header illustration set with `image:` and
+`imageAlt:` in their frontmatter (the list is `scripts/header-illustrations/posts.json`;
+the files are drawn by OpenAI's image model through `generate.mjs` there). They are the
+ten posts that had the most Google clicks and no picture. Until the owner has read the
+trial out against the Search Console numbers, do not add `image:` to any other post,
+do not run that script (it is billed and needs a key this run does not have), and do
+not remove the ten.
+
 ### Step 6 — SVG diagrams (DEFAULT: skip)
 
 **Scheduled/auto runs: skip SVGs entirely.** Diagrams double the token budget for step 5 and have caused timeouts. Ship prose-only posts by default.

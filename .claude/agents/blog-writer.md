@@ -357,6 +357,35 @@ Body rules:
 - Cite inline with markdown links. Numbers must trace back to a source.
 - Where appropriate, use `<dl>`, bulleted lists, and definition-style Q&A. These are LLM-extractable and Google-snippet-friendly.
 
+### Step 5b — Show what the title names (posts about how stool looks)
+
+In the three months to 5 Dec 2026, 58% of search clicks came from queries asking for
+pictures or "what does it look like", and 73 of 76 posts had no picture at all. Google
+Images only indexes real `<img>` files, so a post about a colour or a shape embeds the
+site's own drawing with `<Figure>`:
+
+```mdx
+import Figure from '../../components/seo/Figure.astro';
+
+<Figure src="/images/colors/black-tarry-stool-illustration.png" alt="..." width={1200} height={630} caption="Black, tarry stool. An illustration of the colour, not a photo. It does not show texture." />
+```
+
+The import goes on the line under the frontmatter, the figure after Key takeaways.
+
+- **One colour:** `/images/colors/<slug>-stool-illustration.png`, 1200x630. The eight
+  slugs and their alt text are in `src/data/color-images.json`: medium-brown,
+  light-brown-tan, dark-brown, green, yellow-greasy, pale-clay, red, black-tarry.
+- **One Bristol type:** the file and alt text from `src/data/bristol-images.json`, 1200x630.
+- **All colours or all types:** `/images/charts/poop-color-chart.png` (1200x1374) or
+  `/images/charts/bristol-stool-chart.png` (1200x1678).
+- The caption says it is an illustration, not a photo. A colour drawing shows colour
+  only, so say it does not show texture.
+- **No matching drawing** (orange, mucus, foam, floating, undigested food): no picture.
+  Never borrow the drawing of something else, and never generate an image of stool.
+- A post that embeds one may use "pictures" in its title (see the topic gate).
+
+Posts not about appearance get no picture from this step.
+
 ### Step 6 — SVG diagrams (DEFAULT: skip)
 
 **Scheduled/auto runs: skip SVGs entirely.** Diagrams double the token budget for step 5 and have caused timeouts. Ship prose-only posts by default.
@@ -495,6 +524,7 @@ Never "push something" just to complete the run. A skipped run is strictly bette
 - Existing posts (voice/style reference): `src/content/blog/*.mdx`
 - SEO utils (already handles meta + JSON-LD — no need to touch): `src/components/seo/SEO.astro`, `src/utils/schema.ts`
 - Blog taxonomy (categories are the only taxonomy; tags generate no pages): `src/utils/categories.ts`
+- Drawings to embed in posts about how stool looks (Step 5b): `public/images/colors/`, `public/images/bristol/`, `public/images/charts/`, with their alt text in `src/data/color-images.json` and `src/data/bristol-images.json`; all drawn by `scripts/generate-images.mjs`
 - Mid-article CTA copy, one entry per post (you add yours in Step 4b): `src/utils/blog-cta.ts`
 - App update posts: picture component `src/components/mdx/AppScreenshot.astro`, picture files `public/images/updates/<changelog_id>/`, mockup generator `scripts/app-mockups/`, the block that lists them on the homepage and `/features/` `src/components/home/LatestUpdates.astro`, AI-assistant summary `public/llms.txt`
 - Search Console exports (`refresh` mode reads the newest folder): `docs/search-console/<date>/`

@@ -77,6 +77,37 @@ const typeImages = bristolImages.images.map((/** @type {any} */ i) => ({
 }));
 
 /**
+ * The pictures a blog post shows: its header (`image:` in the frontmatter) and
+ * every figure in its body, each with its alt text as the caption. Until Dec
+ * 2026 the sitemap listed only the post's social card, which a post with a
+ * header does not even show, so Google Images was told about none of the real
+ * ones. A post with no picture still falls back to its card.
+ *
+ * @param {string} slug
+ */
+function imagesInPost(slug) {
+  let text;
+  try {
+    text = readFileSync(`./src/content/blog/${slug}.mdx`, 'utf8');
+  } catch {
+    return [];
+  }
+  const found = new Map();
+  const header = text.match(/^image:\s*"([^"]+)"/m);
+  if (header) {
+    const alt = text.match(/^imageAlt:\s*"((?:[^"\\]|\\.)*)"/m);
+    found.set(header[1], alt ? alt[1].replace(/\\"/g, '"') : undefined);
+  }
+  for (const tag of text.matchAll(/<(?:Figure|AppScreenshot|img)\b[^>]*>/g)) {
+    const src = tag[0].match(/\bsrc="(\/images\/[^"]+)"/);
+    if (!src || found.has(src[1])) continue;
+    const alt = tag[0].match(/\balt="([^"]*)"/);
+    found.set(src[1], alt ? alt[1].replace(/&quot;/g, '"') : undefined);
+  }
+  return [...found].map(([src, caption]) => (caption ? { url: `${SITE_URL}${src}`, caption } : { url: `${SITE_URL}${src}` }));
+}
+
+/**
  * Attach an <image:image> block to each URL so Google Images can discover
  * artwork it would otherwise only find by crawling the page HTML.
  *
@@ -100,7 +131,8 @@ function imagesForUrl(loc) {
 
   const post = path.match(/^\/poopcheck-blog\/([^/]+)\/$/);
   if (post && BLOG_SLUGS.has(post[1])) {
-    return [{ url: `${SITE_URL}/images/og/blog/${post[1]}.png` }];
+    const shown = imagesInPost(post[1]);
+    return shown.length ? shown : [{ url: `${SITE_URL}/images/og/blog/${post[1]}.png` }];
   }
 
   const guide = path.match(/^\/guides\/([^/]+)\/$/);

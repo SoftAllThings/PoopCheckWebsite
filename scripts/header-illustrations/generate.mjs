@@ -22,6 +22,7 @@
  *   node scripts/header-illustrations/generate.mjs --env-file /path/to/.env [--force] [--only slug]
  *   --max N   draw at most N pictures in this run (a cap on what one run can spend)
  *   --ci      never fail the run: no key or a failed drawing only prints a line
+ *   --concurrency N   draw N pictures at a time (default 1)
  *
  * Billed per image (medium quality was about 5 cents in Dec 2026). The key
  * is never printed. Not free under OpenAI's daily free tokens: those cover
@@ -46,6 +47,7 @@ const force = args.includes('--force');
 const apply = args.includes('--apply');
 const ci = args.includes('--ci');
 const max = Number(flag('--max') ?? Infinity);
+const concurrency = Number(flag('--concurrency') ?? 1);
 const BLOG = path.join(ROOT, 'src/content/blog');
 
 /** Give the post its header: the two frontmatter lines, unless it has an image already. */
@@ -81,7 +83,8 @@ const STYLE =
 const { posts } = JSON.parse(fs.readFileSync(path.join(HERE, 'posts.json'), 'utf8'));
 fs.mkdirSync(OUT, { recursive: true });
 
-let drawn = 0;
+// Decide first what this run draws, so the cap holds however many run at once.
+const todo = [];
 for (const post of posts) {
   if (only && post.slug !== only) continue;
   const file = path.join(OUT, `${post.slug}.jpg`);
@@ -94,30 +97,41 @@ for (const post of posts) {
     console.log(`skipped  ${post.slug}: no post with that slug`);
     continue;
   }
-  if (drawn >= max) {
+  if (todo.length >= max) {
     console.log(`waiting  ${post.slug}: this run's limit of ${max} is reached`);
     continue;
   }
-  drawn += 1;
+  todo.push(post);
+}
+
+async function draw(post) {
+  const file = path.join(OUT, `${post.slug}.jpg`);
   try {
-  const res = await fetch('https://api.openai.com/v1/images/generations', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model: MODEL, prompt: `${post.brief}\n\n${STYLE}`, size: '1536x1024', quality: QUALITY, n: 1 }),
-  });
-  if (!res.ok) {
-    console.log(`FAILED   ${post.slug}: ${res.status} ${(await res.text()).slice(0, 200)}`);
-    continue;
-  }
-  const json = await res.json();
-  const item = json.data[0];
-  const png = item.b64_json ? Buffer.from(item.b64_json, 'base64') : Buffer.from(await (await fetch(item.url)).arrayBuffer());
-  // 1536x1024 down to the header's 1200x630: the brief keeps the subject in the middle band.
-  await sharp(png).resize(1200, 630, { fit: 'cover', position: 'centre' }).jpeg({ quality: 86, mozjpeg: true }).toFile(file);
-  console.log(`drawn    ${post.slug}  (${(fs.statSync(file).size / 1024).toFixed(0)} KB, ${json.usage?.output_tokens ?? '?'} output tokens)`);
-  if (apply) console.log(`         frontmatter: ${applyToPost(post)}`);
+    const res = await fetch('https://api.openai.com/v1/images/generations', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: MODEL, prompt: `${post.brief}\n\n${STYLE}`, size: '1536x1024', quality: QUALITY, n: 1 }),
+    });
+    if (!res.ok) {
+      console.log(`FAILED   ${post.slug}: ${res.status} ${(await res.text()).slice(0, 200)}`);
+      if (!ci) process.exitCode = 1;
+      return;
+    }
+    const json = await res.json();
+    const item = json.data[0];
+    const png = item.b64_json ? Buffer.from(item.b64_json, 'base64') : Buffer.from(await (await fetch(item.url)).arrayBuffer());
+    // 1536x1024 down to the header's 1200x630: the brief keeps the subject in the middle band.
+    await sharp(png).resize(1200, 630, { fit: 'cover', position: 'centre' }).jpeg({ quality: 86, mozjpeg: true }).toFile(file);
+    const applied = apply ? `, frontmatter ${applyToPost(post)}` : '';
+    console.log(`drawn    ${post.slug}  (${(fs.statSync(file).size / 1024).toFixed(0)} KB, ${json.usage?.output_tokens ?? '?'} output tokens${applied})`);
   } catch (error) {
     console.log(`FAILED   ${post.slug}: ${error.message}`);
     if (!ci) process.exitCode = 1;
   }
 }
+
+// A few at a time: one picture takes about 25 seconds.
+const workers = Array.from({ length: Math.min(concurrency, todo.length) }, async () => {
+  while (todo.length) await draw(todo.shift());
+});
+await Promise.all(workers);

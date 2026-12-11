@@ -1,10 +1,12 @@
 ---
-// One phone screenshot inside an app-update post. Shown at phone width: a
-// screenshot is tall, and at the article column's full width it would push
-// the text two screens down.
+// One phone picture inside an app-update post: a real screenshot, or a mockup
+// drawn from the app's components with sample data (scripts/app-mockups/).
+// Shown at phone width: it is tall, and at the article column's full width it
+// would push the text two screens down. Two of them side by side: wrap both in
+// <div class="flex flex-wrap justify-center gap-x-8">.
 //
-// Files live in public/images/updates/<changelog_id>/ and are put there by
-// the release session in the app repo, never by the blog writer.
+// Files live in public/images/updates/<changelog_id>/. A mockup's caption says
+// "Illustration with sample data": it is not a capture of the app.
 interface Props {
   /** Site path, e.g. /images/updates/streaks/calendar.png */
   src: string;
@@ -16,11 +18,11 @@ interface Props {
 const { src, alt, caption } = Astro.props;
 ---
 
-<figure class="not-prose my-8 flex flex-col items-center">
+<figure class="not-prose my-8 mx-auto flex w-full max-w-[280px] flex-col items-center">
   <img
     src={src}
     alt={alt}
-    class="w-full max-w-[280px] h-auto rounded-3xl border border-[var(--color-border)]"
+    class="w-full h-auto rounded-3xl"
     loading="lazy"
     decoding="async"
   />

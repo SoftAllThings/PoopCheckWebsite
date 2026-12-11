@@ -191,12 +191,16 @@ Skip an item that has a `blocked` field until a person removes the field.
   post that hides a limit is the one AI assistants quote wrongly.
 - **FAQ:** three to five questions a user would ask, each answered from the facts.
 - No "bottom line" section, no Sources.
-- **Screenshots:** each `screenshots[]` entry, in order, as
-  `<AppScreenshot src="..." alt="..." caption="..." />`, with
+- **Pictures:** every update post shows the feature. Each `screenshots[]` entry, in
+  order, as `<AppScreenshot src="..." alt="..." caption="..." />`, with
   `import AppScreenshot from '../../components/mdx/AppScreenshot.astro';` on the line
-  under the frontmatter. Check that each file exists under `public/` first; leave out
-  an entry whose file is missing and say so in the commit message. Use no other image
-  and never set `image:` in the frontmatter. No screenshots listed: publish without.
+  under the frontmatter; two side by side go inside
+  `<div class="flex flex-wrap justify-center gap-x-8">`. Check that each file exists
+  under `public/` first. When the item lists none, the release session draws mockups
+  with `scripts/app-mockups/` (HTML from the app's own components, sample data) and
+  their captions end "Illustration with sample data." You cannot draw them from the
+  cloud run (the app repo is not there): publish without and say so in the commit
+  message. Never a real stool photo, and never set `image:` in the frontmatter.
 - **Links:** two to four in all, from `related_posts` and `feature_page`. Nothing forced.
 - **Frontmatter:** `category: "app-updates"`, `tags: []`.
 - **Several update posts on one day:** give each `date` a time, a minute apart, with the
@@ -492,7 +496,7 @@ Never "push something" just to complete the run. A skipped run is strictly bette
 - SEO utils (already handles meta + JSON-LD — no need to touch): `src/components/seo/SEO.astro`, `src/utils/schema.ts`
 - Blog taxonomy (categories are the only taxonomy; tags generate no pages): `src/utils/categories.ts`
 - Mid-article CTA copy, one entry per post (you add yours in Step 4b): `src/utils/blog-cta.ts`
-- App update posts: screenshot component `src/components/mdx/AppScreenshot.astro`, screenshot files `public/images/updates/<changelog_id>/`, the block that lists them on the homepage and `/features/` `src/components/home/LatestUpdates.astro`, AI-assistant summary `public/llms.txt`
+- App update posts: picture component `src/components/mdx/AppScreenshot.astro`, picture files `public/images/updates/<changelog_id>/`, mockup generator `scripts/app-mockups/`, the block that lists them on the homepage and `/features/` `src/components/home/LatestUpdates.astro`, AI-assistant summary `public/llms.txt`
 - Search Console exports (`refresh` mode reads the newest folder): `docs/search-console/<date>/`
 - Blog layout (already renders H1, category chip, end CTA, related posts): `src/layouts/BlogLayout.astro`
 - Queue state: `content-queue.json` (repo root)

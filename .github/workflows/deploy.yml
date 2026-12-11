@@ -13,6 +13,9 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # The header-illustration step commits the pictures it draws back to master.
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -22,6 +25,16 @@ jobs:
           cache: 'npm'
 
       - run: npm ci
+
+      # A new post names its header in scripts/header-illustrations/posts.json;
+      # this draws the ones that have no file yet (OpenAI image model, about
+      # 5 cents each, at most 3 a run) and writes `image:` into the post. It
+      # never fails the deploy: without the secret, or when a drawing fails,
+      # the post simply goes out without a header and the next run tries again.
+      - name: Draw missing header illustrations
+        run: node scripts/header-illustrations/generate.mjs --apply --ci --max 3
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
 
       - run: npm run deploy
         env:
@@ -36,3 +49,25 @@ jobs:
           # Turnstile widget on the support/business forms. Inert until set;
           # /api/support/ also needs the TURNSTILE_SECRET_KEY Worker secret.
           PUBLIC_CF_TURNSTILE_SITEKEY: ${{ secrets.PUBLIC_CF_TURNSTILE_SITEKEY }}
+
+      # Keep what was drawn, so it is drawn (and paid for) once. A push made
+      # with the workflow's own token does not start another deploy.
+      - name: Commit new header illustrations
+        if: always()
+        run: |
+          git add public/images/headers src/content/blog
+          if git diff --cached --quiet; then
+            echo "No new header illustrations."
+            exit 0
+          fi
+          names=$(git diff --cached --name-only -- public/images/headers | xargs -n1 basename | sed 's/\.jpg$//' | paste -sd, -)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "header illustrations: ${names:-frontmatter only}"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:master; then exit 0; fi
+            git pull --rebase origin master || true
+            sleep 5
+          done
+          echo "::warning::Could not push the new header illustrations. The next deploy will draw them again."
+

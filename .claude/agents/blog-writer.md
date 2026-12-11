@@ -200,7 +200,7 @@ Skip an item that has a `blocked` field until a person removes the field.
   with `scripts/app-mockups/` (HTML from the app's own components, sample data) and
   their captions end "Illustration with sample data." You cannot draw them from the
   cloud run (the app repo is not there): publish without and say so in the commit
-  message. Never a real stool photo, and never set `image:` in the frontmatter.
+  message. Never a real stool photo, and never set `image:` in the frontmatter (an update post gets no Step 5c header either).
 - **Links:** two to four in all, from `related_posts` and `feature_page`. Nothing forced.
 - **Frontmatter:** `category: "app-updates"`, `tags: []`.
 - **Several update posts on one day:** give each `date` a time, a minute apart, with the
@@ -386,15 +386,29 @@ The import goes on the line under the frontmatter, the figure after Key takeaway
 
 Posts not about appearance get no picture from this step.
 
-### Header illustrations: a trial, not yours to extend
+### Step 5c — Name the post's header illustration (every new post)
 
-Since 11 Dec 2026 ten posts carry a header illustration set with `image:` and
-`imageAlt:` in their frontmatter (the list is `scripts/header-illustrations/posts.json`;
-the files are drawn by OpenAI's image model through `generate.mjs` there). They are the
-ten posts that had the most Google clicks and no picture. Until the owner has read the
-trial out against the Search Console numbers, do not add `image:` to any other post,
-do not run that script (it is billed and needs a key this run does not have), and do
-not remove the ten.
+Every new `curated` or `trending` post gets a header illustration (owner's call,
+11 Dec 2026). You do not draw it and you do not set `image:`. You add one entry to
+`posts[]` in `scripts/header-illustrations/posts.json`:
+
+```json
+{ "slug": "<the post's slug>", "brief": "A glass of water and a water bottle with a few droplets next to a simple outline of the gut.", "alt": "Illustration of a glass of water and a water bottle beside an outline of the gut" }
+```
+
+After your push, the deploy draws the picture with OpenAI's image model, writes
+`image:` and `imageAlt:` into your post and commits both to `master`. So `master`
+moves a minute or two after every post: the next run's `git pull` picks it up.
+
+- **`brief`:** one sentence. Two or three everyday objects that stand for the topic,
+  "next to a simple outline of" the gut or the organ the post is about. The colours and
+  the style are added by the script; name a colour (with its hex) only when the topic
+  is that colour.
+- **Never** stool, a toilet, a chart, text, numbers, people or bodies. An image model
+  invents those, and the picture is decoration, not information.
+- **`alt`:** "Illustration of ..." and what the brief shows.
+- Not for app update posts (they carry pictures of the app) and not in `refresh` mode.
+- Do not run `generate.mjs` yourself: it is billed and this run has no key.
 
 ### Step 6 — SVG diagrams (DEFAULT: skip)
 
@@ -441,6 +455,7 @@ Re-read the full post once top-to-bottom against this checklist. If **any** item
 - [ ] 3–5 internal links to existing posts, each contextually relevant
 - [ ] Back-link added to one older related post (or explicit note why not in commit msg)
 - [ ] Entry for this slug added to `MID_ARTICLE_CTA` in `src/utils/blog-cta.ts` (Step 4b)
+- [ ] Header entry added to `scripts/header-illustrations/posts.json` (Step 5c): no stool, toilet, text, numbers or people in the brief; `image:` not set by hand
 - [ ] All statistics trace to a cited source; no fabricated numbers
 - [ ] No LLM-smell openers ("In today's world…", "As an AI…")
 - [ ] Voice matches existing posts (scan 1–2 for calibration)
@@ -502,8 +517,8 @@ new post (trending): <slug>
 ```
 
 Stage exactly the files you touched: the new MDX, the edited older post (back-link),
-`src/utils/blog-cta.ts`, `content-queue.json`, the generated
-`public/images/og/blog/<slug>.png`, and `src/data/generated-images.json`. **Never**
+`src/utils/blog-cta.ts`, `content-queue.json`, `scripts/header-illustrations/posts.json`,
+the generated `public/images/og/blog/<slug>.png`, and `src/data/generated-images.json`. **Never**
 `git add -A`.
 
 `npm run images` also rewrites about 80 existing PNGs with different bytes and no

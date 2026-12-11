@@ -1,15 +1,60 @@
 {
-  "$comment": "Header illustrations made by scripts/header-illustrations/generate.mjs. One entry per post: what to draw (never stool, a toilet, text or numbers) and the alt text for the page. The first ten are the trial of 2026-12-11: the ten posts with the most Google clicks that had no picture.",
+  "$comment": "Header illustrations, drawn by scripts/header-illustrations/generate.mjs on the deploy that follows a push. One entry per post: what to draw (never stool, a toilet, a chart, text, numbers or people) and the alt text. The blog writer adds an entry for every new post (Step 5c of .claude/agents/blog-writer.md). The first ten were a hand-run trial on 2026-12-11.",
   "posts": [
-    { "slug": "pencil-thin-stools-when-to-worry", "brief": "A pencil and a rolled measuring tape next to a simple outline of the large intestine.", "alt": "Illustration of a pencil and a measuring tape beside an outline of the large intestine" },
-    { "slug": "orange-stool-causes", "brief": "Carrots, a sweet potato and a supplement capsule next to a simple outline of the digestive tract. The carrots, sweet potato and capsule are warm orange #FFB86B.", "alt": "Illustration of carrots, a sweet potato and a supplement capsule beside an outline of the digestive tract" },
-    { "slug": "undigested-food-in-stool", "brief": "A corn cob, a few seeds and a leafy green next to a simple outline of the digestive tract.", "alt": "Illustration of a corn cob, seeds and a leafy green beside an outline of the digestive tract" },
-    { "slug": "exercise-and-bowel-movements", "brief": "A running shoe and a dumbbell next to a simple outline of the gut, with a few small motion lines.", "alt": "Illustration of a running shoe and a dumbbell beside an outline of the gut" },
-    { "slug": "waking-up-to-poop-at-night", "brief": "A crescent moon with a few stars and a bedside alarm clock next to a simple outline of the gut.", "alt": "Illustration of a crescent moon, stars and an alarm clock beside an outline of the gut" },
-    { "slug": "how-hydration-affects-stool", "brief": "A glass of water and a water bottle with a few droplets next to a simple outline of the gut.", "alt": "Illustration of a glass of water and a water bottle beside an outline of the gut" },
-    { "slug": "what-causes-floating-stool", "brief": "A calm water surface drawn as a few wavy lines with air bubbles rising and one oil droplet, next to a simple outline of the digestive tract.", "alt": "Illustration of air bubbles and an oil droplet on a calm water surface beside an outline of the digestive tract" },
-    { "slug": "foamy-stool-causes-and-when-to-worry", "brief": "A cluster of soap-like bubbles next to a simple outline of the pancreas and small intestine.", "alt": "Illustration of a cluster of bubbles beside an outline of the pancreas and small intestine" },
-    { "slug": "alternating-constipation-diarrhea", "brief": "A balance scale tipping between a slow winding path on one pan and fast straight lines on the other, next to a simple outline of the gut.", "alt": "Illustration of a balance scale tipping between a slow winding path and fast straight lines, beside an outline of the gut" },
-    { "slug": "fiber-and-stool-consistency", "brief": "Fibre-rich foods (a bowl of oats, an apple, beans, leafy greens) arranged around a simple outline of the gut.", "alt": "Illustration of oats, an apple, beans and leafy greens around an outline of the gut" }
+    {
+      "slug": "pencil-thin-stools-when-to-worry",
+      "brief": "A pencil and a rolled measuring tape next to a simple outline of the large intestine.",
+      "alt": "Illustration of a pencil and a measuring tape beside an outline of the large intestine"
+    },
+    {
+      "slug": "orange-stool-causes",
+      "brief": "Carrots, a sweet potato and a supplement capsule next to a simple outline of the digestive tract. The carrots, sweet potato and capsule are warm orange #FFB86B.",
+      "alt": "Illustration of carrots, a sweet potato and a supplement capsule beside an outline of the digestive tract"
+    },
+    {
+      "slug": "undigested-food-in-stool",
+      "brief": "A corn cob, a few seeds and a leafy green next to a simple outline of the digestive tract.",
+      "alt": "Illustration of a corn cob, seeds and a leafy green beside an outline of the digestive tract"
+    },
+    {
+      "slug": "exercise-and-bowel-movements",
+      "brief": "A running shoe and a dumbbell next to a simple outline of the gut, with a few small motion lines.",
+      "alt": "Illustration of a running shoe and a dumbbell beside an outline of the gut"
+    },
+    {
+      "slug": "waking-up-to-poop-at-night",
+      "brief": "A crescent moon with a few stars and a bedside alarm clock next to a simple outline of the gut.",
+      "alt": "Illustration of a crescent moon, stars and an alarm clock beside an outline of the gut"
+    },
+    {
+      "slug": "how-hydration-affects-stool",
+      "brief": "A glass of water and a water bottle with a few droplets next to a simple outline of the gut.",
+      "alt": "Illustration of a glass of water and a water bottle beside an outline of the gut"
+    },
+    {
+      "slug": "what-causes-floating-stool",
+      "brief": "A calm water surface drawn as a few wavy lines with air bubbles rising and one oil droplet, next to a simple outline of the digestive tract.",
+      "alt": "Illustration of air bubbles and an oil droplet on a calm water surface beside an outline of the digestive tract"
+    },
+    {
+      "slug": "foamy-stool-causes-and-when-to-worry",
+      "brief": "A cluster of soap-like bubbles next to a simple outline of the pancreas and small intestine.",
+      "alt": "Illustration of a cluster of bubbles beside an outline of the pancreas and small intestine"
+    },
+    {
+      "slug": "alternating-constipation-diarrhea",
+      "brief": "A balance scale tipping between a slow winding path on one pan and fast straight lines on the other, next to a simple outline of the gut.",
+      "alt": "Illustration of a balance scale tipping between a slow winding path and fast straight lines, beside an outline of the gut"
+    },
+    {
+      "slug": "fiber-and-stool-consistency",
+      "brief": "Fibre-rich foods (a bowl of oats, an apple, beans, leafy greens) arranged around a simple outline of the gut.",
+      "alt": "Illustration of oats, an apple, beans and leafy greens around an outline of the gut"
+    },
+    {
+      "slug": "high-protein-diet-constipation",
+      "brief": "A chicken breast, two eggs and a protein shaker bottle next to a simple outline of the large intestine.",
+      "alt": "Illustration of a chicken breast, eggs and a protein shaker beside an outline of the large intestine"
+    }
   ]
 }

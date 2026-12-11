@@ -1,16 +1,6 @@
 {
   "$comment": "Topic backlog for the autonomous blog-writer agent. See .claude/agents/blog-writer.md. Agent pops from pending[] by priority (desc) then insertion order. Moves picked topics to published[]. Hand-edit freely.",
-  "pending": [
-    {
-      "slug": "red-stool-causes",
-      "priority": 7,
-      "title": "Red Stool: Food, Blood, and How to Tell the Difference",
-      "primary_keyword": "red stool",
-      "category": "stool-analysis",
-      "include_svg": false,
-      "notes": "Gate (b), appearance topic. Red is the one colour on /poop-color-chart/ with no post of its own (black, yellow, orange, pale and green have one). Cover: foods and medicines that turn stool red, how bright red differs from dark red or maroon, and the signs that mean see a doctor promptly. This is the most YMYL post in the colour set: every medical claim cites a major institution, the red flags come before the reassurance, and nothing reads as a diagnosis. Link to /poop-color-chart/#red and black-stool-causes."
-    }
-  ],
+  "pending": [],
   "published": [
     { "slug": "bristol-stool-chart-types-explained", "source": "seed" },
     { "slug": "do-i-have-colon-cancer", "source": "seed" },
@@ -87,7 +77,8 @@
     { "slug": "poop-tracker-streaks", "published_at": "2026-12-09", "source": "curated", "type": "app-update", "changelog_id": "streaks" },
     { "slug": "how-to-take-a-stool-photo", "published_at": "2026-12-09", "source": "curated", "type": "app-update", "changelog_id": "camera_photo_guide" },
     { "slug": "poop-tracker-dark-mode", "published_at": "2026-12-09", "source": "curated", "type": "app-update", "changelog_id": "dark_mode_switch" },
-    { "slug": "seeds-in-poop", "published_at": "2026-12-10", "source": "curated" }
+    { "slug": "seeds-in-poop", "published_at": "2026-12-10", "source": "curated" },
+    { "slug": "red-stool-causes", "published_at": "2026-12-11", "source": "curated" }
   ],
   "trending_candidates": []
 }

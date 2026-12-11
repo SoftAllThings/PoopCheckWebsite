@@ -355,6 +355,11 @@
       "slug": "yellow-stool-causes",
       "brief": "A simple outline of the liver, gallbladder and pancreas with one rectangular paint swatch in yellow #D6B84C beside it.",
       "alt": "Illustration of an outline of the liver, gallbladder and pancreas beside a yellow paint swatch"
+    },
+    {
+      "slug": "red-stool-causes",
+      "brief": "A whole beet with a leafy top and a small cluster of cranberries next to a simple outline of the large intestine. The beet and cranberries are deep red #A32B2B.",
+      "alt": "Illustration of a beet and a cluster of cranberries beside an outline of the large intestine"
     }
   ]
 }

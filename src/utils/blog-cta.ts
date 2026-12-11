@@ -119,6 +119,10 @@ export const MID_ARTICLE_CTA: Record<string, { heading: string; body: string }> 
     heading: 'Seeds every time, or only sometimes?',
     body: 'Visible seeds now and then are normal fibre. Log a week of bowel movements with a photo and you will see whether this tracks one food or every bathroom trip.',
   },
+  'red-stool-causes': {
+    heading: 'Is today food, or is it blood?',
+    body: 'Pigment tints evenly and clears in a day or two; blood streaks or coats. A dated photo log reads the colour for you and shows whether this is a one-off or a pattern worth taking to a doctor.',
+  },
 };
 
 export const hasMidArticleCta = (slug: string): boolean => slug in MID_ARTICLE_CTA;

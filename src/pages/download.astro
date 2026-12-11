@@ -78,12 +78,19 @@ import { appStoreUrl, playStoreUrl } from '../utils/storeLinks';
 
 <script>
   import { appStoreUrl, playStoreUrl } from '../utils/storeLinks';
+  import { checkCampaign } from '../utils/checkTest';
 
   // Most CTAs on the site link here rather than to the stores, so credit the
   // download to the page whose CTA brought the visitor (same-origin referrers
   // carry the full path). Direct and external visits stay on /download's tags.
+  // A visitor who ran the photo check keeps that tag instead: BaseLayout sets
+  // it on every store link, and this must not write over it.
   const referrer = document.referrer ? new URL(document.referrer) : null;
-  if (referrer?.origin === location.origin && referrer.pathname !== location.pathname) {
+  if (
+    !checkCampaign() &&
+    referrer?.origin === location.origin &&
+    referrer.pathname !== location.pathname
+  ) {
     document.querySelectorAll<HTMLAnchorElement>('a[data-store="ios"]').forEach(link => {
       link.href = appStoreUrl(referrer.pathname);
     });

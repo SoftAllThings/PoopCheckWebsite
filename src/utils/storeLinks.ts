@@ -7,7 +7,7 @@
 // Kept free of imports: the /download page bundles it into client JS.
 
 export const APP_STORE_ID = '6737857695';
-const PLAY_PACKAGE = 'com.softallthings.poopcheckapp';
+export const PLAY_PACKAGE = 'com.softallthings.poopcheckapp';
 
 /** App Store Connect provider ID; Apple ignores `ct` without it. */
 const APP_STORE_PROVIDER_TOKEN = '127430953';
@@ -51,22 +51,25 @@ export function sectionCampaign(pathname: string): string {
   return `web-${SECTIONS[segments(pathname)[0] ?? ''] ?? 'other'}`;
 }
 
-/** App Store link credited to the section of the page at `pathname`. */
-export function appStoreUrl(pathname: string): string {
+/**
+ * App Store link credited to the section of the page at `pathname`, or to
+ * `campaign` when one is given (the photo-check test, see checkTest.ts).
+ */
+export function appStoreUrl(pathname: string, campaign?: string): string {
   const params = new URLSearchParams({
     pt: APP_STORE_PROVIDER_TOKEN,
-    ct: sectionCampaign(pathname),
+    ct: (campaign ?? sectionCampaign(pathname)).slice(0, MAX_CAMPAIGN_LENGTH),
     mt: '8',
   });
   return `https://apps.apple.com/app/apple-store/id${APP_STORE_ID}?${params}`;
 }
 
-/** Google Play link credited to the page at `pathname`. */
-export function playStoreUrl(pathname: string): string {
+/** Google Play link credited to the page at `pathname`, or to `campaign`. */
+export function playStoreUrl(pathname: string, campaign?: string): string {
   const referrer = new URLSearchParams({
     utm_source: 'poopcheck.app',
     utm_medium: 'website',
-    utm_campaign: pageCampaign(pathname),
+    utm_campaign: campaign ?? pageCampaign(pathname),
   });
   const params = new URLSearchParams({ id: PLAY_PACKAGE, referrer: referrer.toString() });
   return `https://play.google.com/store/apps/details?${params}`;

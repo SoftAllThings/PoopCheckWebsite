@@ -123,6 +123,10 @@ export const MID_ARTICLE_CTA: Record<string, { heading: string; body: string }> 
     heading: 'Is today food, or is it blood?',
     body: 'Pigment tints evenly and clears in a day or two; blood streaks or coats. A dated photo log reads the colour for you and shows whether this is a one-off or a pattern worth taking to a doctor.',
   },
+  'mushy-poop-what-it-means': {
+    heading: 'One mushy day, or most days of the week?',
+    body: 'Type 6 now and then is normal; most days is the pattern a doctor can act on. Log the Bristol type each bowel movement and the picture reads itself across a week.',
+  },
 };
 
 export const hasMidArticleCta = (slug: string): boolean => slug in MID_ARTICLE_CTA;

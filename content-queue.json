@@ -78,7 +78,8 @@
     { "slug": "how-to-take-a-stool-photo", "published_at": "2026-12-09", "source": "curated", "type": "app-update", "changelog_id": "camera_photo_guide" },
     { "slug": "poop-tracker-dark-mode", "published_at": "2026-12-09", "source": "curated", "type": "app-update", "changelog_id": "dark_mode_switch" },
     { "slug": "seeds-in-poop", "published_at": "2026-12-10", "source": "curated" },
-    { "slug": "red-stool-causes", "published_at": "2026-12-11", "source": "curated" }
+    { "slug": "red-stool-causes", "published_at": "2026-12-11", "source": "curated" },
+    { "slug": "mushy-poop-what-it-means", "published_at": "2026-12-13", "source": "trending" }
   ],
   "trending_candidates": []
 }

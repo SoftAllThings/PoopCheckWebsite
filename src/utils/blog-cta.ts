@@ -127,6 +127,10 @@ export const MID_ARTICLE_CTA: Record<string, { heading: string; body: string }> 
     heading: 'One mushy day, or most days of the week?',
     body: 'Type 6 now and then is normal; most days is the pattern a doctor can act on. Log the Bristol type each bowel movement and the picture reads itself across a week.',
   },
+  'oily-stool-causes-and-when-to-worry': {
+    heading: 'One greasy morning, or a run of them?',
+    body: 'Oily stool after a rich meal usually clears in a day or two. Log colour and consistency across a couple of weeks and the pattern tells you whether this tracks diet or belongs in a doctor appointment.',
+  },
 };
 
 export const hasMidArticleCta = (slug: string): boolean => slug in MID_ARTICLE_CTA;

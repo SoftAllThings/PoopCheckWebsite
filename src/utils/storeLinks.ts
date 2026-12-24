@@ -53,7 +53,7 @@ export function sectionCampaign(pathname: string): string {
 
 /**
  * App Store link credited to the section of the page at `pathname`, or to
- * `campaign` when one is given (the photo-check test, see checkTest.ts).
+ * `campaign` when one is given (the photo check, see checkTest.ts).
  */
 export function appStoreUrl(pathname: string, campaign?: string): string {
   const params = new URLSearchParams({

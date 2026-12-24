@@ -1,32 +1,27 @@
-// The photo-check test, started 2026-12-11: does showing the whole result on
-// the website cost app installs?
+// Tracking for the website's free photo check.
 //
-// From 4 Sep to 10 Dec, phone visitors to the homepage who ran the free photo
-// check went on to tap a store link 13% of the time; those who did not, 34%.
-// The website was also giving away what the app keeps for Premium (what each
-// check says, and what to do next).
+// From 11 to 24 Dec 2026 half of visitors got the whole result ('full') and
+// half a short one ('teaser'), to see whether the whole result cost app
+// installs. It was a tie: on phones 6 of 96 tapped a store link after the full
+// result and 8 of 102 after the short one. The short one was kept because it
+// does not give away what the app sells (utils/photoCheckResult.ts).
 //
-// So half of visitors keep the whole result ('full'). The other half get a
-// 'teaser': the Bristol type, any check that came back red (never hidden, the
-// app's own rule), and store buttons right under it. What the teaser holds
-// back is what a free account sees in the app.
-//
-// Reading it back:
-// - PostHog: `check_result` marks a finished check and carries `arm`; every
-//   later event of that browser carries `check_arm`, so `store_click` splits
-//   by side.
+// The names from the test stay, so the numbers before and after compare:
+// - PostHog: `check_result` marks a finished check and carries `arm`.
 // - Installs: once someone has a result, every store link they see carries
-//   `web-check-full` or `web-check-teaser` for 30 days. Android: Firebase
+//   `web-check-teaser` for 30 days (`web-check-full` for those who last got
+//   the whole result during the test). Android: Firebase
 //   `traffic_source.name` on `first_open`. iPhone: App Store Connect campaigns
 //   (hidden when a campaign has few downloads), and not the Safari app banner.
-//
-// To end the test, make `checkArm` return the winner.
 
 import { APP_STORE_ID, PLAY_PACKAGE, appStoreUrl, playStoreUrl } from './storeLinks';
 
-export type CheckArm = 'full' | 'teaser';
+type CheckArm = 'full' | 'teaser';
 
-const ARM_KEY = 'pc_check_arm';
+/** The result everyone gets now. */
+export const CHECK_ARM: CheckArm = 'teaser';
+export const CHECK_CAMPAIGN = `web-check-${CHECK_ARM}`;
+
 const DONE_KEY = 'pc_check_done';
 const TAG_DAYS = 30;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -55,46 +50,22 @@ function write(key: string, value: string): void {
   try {
     localStorage.setItem(key, value);
   } catch {
-    // Storage is off: the visitor stays on 'full' (see checkArm).
+    // Storage is off: this visitor's store links keep the page's own tag.
   }
 }
 
-/**
- * `?check=teaser` or `?check=full` shows one side for a look. It lasts for
- * that page load, is never stored, and its checks are sent with
- * `preview: true` so they can be left out of the count.
- */
-export function previewArm(): CheckArm | null {
-  const value = new URLSearchParams(location.search).get('check');
-  return isArm(value) ? value : null;
-}
-
-/** This browser's side of the test, drawn once and kept. */
-export function checkArm(): CheckArm {
-  const stored = read(ARM_KEY);
-  if (isArm(stored)) return stored;
-  const drawn: CheckArm = Math.random() < 0.5 ? 'teaser' : 'full';
-  write(ARM_KEY, drawn);
-  // A browser that cannot keep the draw would get a new one on every visit.
-  return read(ARM_KEY) === drawn ? drawn : 'full';
-}
-
-/** Tell PostHog which side this browser is on; it then rides on every event. */
-export function registerArm(arm: CheckArm): void {
-  window.posthog?.register?.({ check_arm: arm });
+/** Overwrites the side a browser drew during the test, on every later event. */
+export function registerArm(): void {
+  window.posthog?.register?.({ check_arm: CHECK_ARM });
 }
 
 export function trackCheck(event: string, props: Record<string, unknown> = {}): void {
   window.pcTrack?.(event, props);
 }
 
-/** A result was shown: from now on this visitor's store links say which side. */
-export function markCheckDone(arm: CheckArm): void {
-  write(DONE_KEY, JSON.stringify({ arm, at: Date.now() }));
-}
-
-export function checkCampaignFor(arm: CheckArm): string {
-  return `web-check-${arm}`;
+/** A result was shown: from now on this visitor's store links say so. */
+export function markCheckDone(): void {
+  write(DONE_KEY, JSON.stringify({ arm: CHECK_ARM, at: Date.now() }));
 }
 
 /** The store-link tag of a visitor who got a result in the last 30 days. */
@@ -105,15 +76,14 @@ export function checkCampaign(): string | null {
     const done = JSON.parse(raw) as { arm?: unknown; at?: unknown };
     if (!isArm(done.arm) || typeof done.at !== 'number') return null;
     if (Date.now() - done.at > TAG_DAYS * DAY_MS) return null;
-    return checkCampaignFor(done.arm);
+    return `web-check-${done.arm}`;
   } catch {
     return null;
   }
 }
 
 /**
- * Point every PoopCheck store link on the page at the visitor's side of the
- * test. Does nothing for someone who has not run a check.
+ * Tag every PoopCheck store link on the page as coming from a photo check. Does nothing for someone who has not run a check.
  */
 export function tagStoreLinks(): void {
   const campaign = checkCampaign();

@@ -1,34 +1,14 @@
 import { useState, useRef, useCallback, useEffect, useId } from 'react';
 import {
-  checkArm,
-  checkCampaignFor,
+  CHECK_ARM,
+  CHECK_CAMPAIGN,
   markCheckDone,
-  previewArm,
   registerArm,
   tagStoreLinks,
   trackCheck,
-  type CheckArm,
 } from '../../utils/checkTest';
+import type { PhotoCheckResult } from '../../utils/photoCheckResult';
 import { appStoreUrl, playStoreUrl } from '../../utils/storeLinks';
-
-interface PredictionResult {
-  label: string;
-  confidence: number;
-}
-
-interface AnalysisResult {
-  bristolType: PredictionResult[];
-  primaryPrediction: { type: string; confidence: number };
-  aiScreening?: {
-    general: Record<string, string>;
-    conditions: Record<string, string> | null;
-  };
-  analysis?: string | null;
-  screenings?: Record<string, { status: string; recap: string; description: string }> | null;
-  actionHeroText?: string | null;
-  actionToConsider?: string | null;
-  actionDescription?: string | null;
-}
 
 interface ProgressEvent {
   stage: string;
@@ -40,7 +20,7 @@ const ANALYZE_ENDPOINT = '/api/analyze/';
 
 type Platform = 'ios' | 'android' | 'other';
 
-/** The checks the app runs on a scan, for a result that came without them. */
+/** The checks the app runs on a scan. */
 const CHECKS = ['shape', 'mucus', 'consistency', 'color', 'blood', 'quantity'];
 
 /** One line per Bristol type, in the words of the /bristol/ pages. */
@@ -72,14 +52,9 @@ export default function PlaygroundApp() {
   const [preview, setPreview] = useState<string | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
   const [progress, setProgress] = useState<ProgressEvent | null>(null);
-  const [result, setResult] = useState<AnalysisResult | null>(null);
+  const [result, setResult] = useState<PhotoCheckResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [dailyLimitHit, setDailyLimitHit] = useState(false);
-  // The photo-check test (utils/checkTest.ts). Everyone starts on 'full' so
-  // the server's HTML and the browser's first paint agree; the side only
-  // shows once there is a result.
-  const [arm, setArm] = useState<CheckArm>('full');
-  const [isPreview, setIsPreview] = useState(false);
   const [platform, setPlatform] = useState<Platform>('other');
   const fileInputRef = useRef<HTMLInputElement>(null);
   const dropRef = useRef<HTMLLabelElement>(null);
@@ -118,34 +93,27 @@ export default function PlaygroundApp() {
   }, []);
 
   useEffect(() => {
-    const forced = previewArm();
-    const side = forced ?? checkArm();
-    setArm(side);
-    setIsPreview(forced !== null);
     setPlatform(detectPlatform());
-    if (!forced) registerArm(side);
+    registerArm();
   }, []);
 
   // A result is on screen: count it, and from here on this visitor's store
-  // links say which side of the test they saw.
+  // links say they ran a check.
   useEffect(() => {
     if (!result) return;
-    const screenings = Object.values(result.screenings ?? {});
     trackCheck('check_result', {
-      arm,
-      preview: isPreview,
+      arm: CHECK_ARM,
       bristol: bristolNumber(result.primaryPrediction.type),
-      red: screenings.some(s => s.status === 'red'),
+      red: Object.keys(result.screenings).length > 0,
     });
-    if (isPreview) return;
-    markCheckDone(arm);
+    markCheckDone();
     tagStoreLinks();
-  }, [result, arm, isPreview]);
+  }, [result]);
 
   const analyze = useCallback(async () => {
     if (!image) return;
 
-    trackCheck('check_started', { arm, preview: isPreview });
+    trackCheck('check_started', { arm: CHECK_ARM });
     setAnalyzing(true);
     setError(null);
     setProgress({ stage: 'uploading', progress: 5, label: 'Uploading image...' });
@@ -161,7 +129,7 @@ export default function PlaygroundApp() {
 
       // Daily-limit: upsell to the app instead of a raw error
       if (response.status === 429) {
-        trackCheck('check_limit', { arm, preview: isPreview });
+        trackCheck('check_limit', { arm: CHECK_ARM });
         setDailyLimitHit(true);
         setAnalyzing(false);
         setProgress(null);
@@ -188,7 +156,7 @@ export default function PlaygroundApp() {
           if (type === 'progress') {
             setProgress(data as ProgressEvent);
           } else if (type === 'result') {
-            setResult(data as AnalysisResult);
+            setResult(data as PhotoCheckResult);
             setAnalyzing(false);
             setProgress(null);
           } else if (type === 'error') {
@@ -239,12 +207,12 @@ export default function PlaygroundApp() {
         processEvent(currentEventType, currentDataLines.join(''));
       }
     } catch (err) {
-      trackCheck('check_error', { arm, preview: isPreview });
+      trackCheck('check_error', { arm: CHECK_ARM });
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
       setAnalyzing(false);
       setProgress(null);
     }
-  }, [image, arm, isPreview]);
+  }, [image]);
 
   const reset = useCallback(() => {
     setImage(null);
@@ -438,161 +406,21 @@ export default function PlaygroundApp() {
             </button>
           )}
         </div>
-      ) : arm === 'teaser' ? (
-        <TeaserResult
+      ) : (
+        <ResultCard
           result={result}
           platform={platform}
           color={getBristolColor(result.primaryPrediction.type)}
           statusColor={getStatusColor}
           onReset={reset}
         />
-      ) : (
-        /* Results state */
-        <div data-track-location="check_result">
-          {/* Primary result */}
-          <div style={{
-            background: 'var(--color-surface)', borderRadius: '16px',
-            border: '1px solid var(--color-border)', padding: '24px',
-            textAlign: 'center', marginBottom: '16px',
-          }}>
-            <div style={{
-              width: '64px', height: '64px', borderRadius: '16px',
-              background: `${getBristolColor(result.primaryPrediction.type)}20`,
-              color: getBristolColor(result.primaryPrediction.type),
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              margin: '0 auto 16px', fontSize: '24px', fontWeight: '700',
-            }}>
-              {result.primaryPrediction.type.replace('Type ', '')}
-            </div>
-            <h3 style={{ fontSize: '24px', fontWeight: '700', marginBottom: '4px' }}>
-              Bristol {result.primaryPrediction.type}
-            </h3>
-            <p style={{ color: 'var(--color-text-muted)', fontSize: '14px', marginBottom: '8px' }}>
-              {result.primaryPrediction.confidence.toFixed(1)}% confidence
-            </p>
-            {result.actionHeroText && (
-              <p style={{
-                display: 'inline-block', padding: '6px 16px', borderRadius: '9999px',
-                background: 'var(--color-primary)', color: 'var(--color-text-dark)',
-                fontSize: '13px', fontWeight: '600',
-              }}>
-                {result.actionHeroText}
-              </p>
-            )}
-          </div>
-
-          {/* Screening results */}
-          {result.screenings && (
-            <div style={{
-              background: 'var(--color-surface)', borderRadius: '16px',
-              border: '1px solid var(--color-border)', overflow: 'hidden',
-              marginBottom: '16px',
-            }}>
-              <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--color-border)' }}>
-                <h4 style={{ fontWeight: '600', fontSize: '14px' }}>Health Screening</h4>
-              </div>
-              {Object.entries(result.screenings).map(([key, screening]) => (
-                <div key={key} style={{
-                  display: 'flex', alignItems: 'center', gap: '12px',
-                  padding: '12px 20px',
-                  borderBottom: '1px solid rgba(51,51,51,0.3)',
-                }}>
-                  <div style={{
-                    width: '10px', height: '10px', borderRadius: '50%',
-                    background: getStatusColor(screening.status), flexShrink: 0,
-                  }} />
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontWeight: '500', fontSize: '14px', textTransform: 'capitalize' }}>
-                      {key}
-                    </div>
-                    <div style={{ color: 'var(--color-text-muted)', fontSize: '13px' }}>
-                      {screening.recap}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* AI Analysis text */}
-          {result.analysis && (
-            <div style={{
-              background: 'var(--color-surface)', borderRadius: '16px',
-              border: '1px solid var(--color-border)', padding: '20px',
-              marginBottom: '16px',
-            }}>
-              <h4 style={{ fontWeight: '600', fontSize: '14px', marginBottom: '8px' }}>AI Analysis</h4>
-              <p style={{ color: 'var(--color-text-muted)', fontSize: '14px', lineHeight: '1.6' }}>
-                {result.analysis}
-              </p>
-            </div>
-          )}
-
-          {/* Action to consider */}
-          {result.actionToConsider && (
-            <div style={{
-              background: 'linear-gradient(135deg, rgba(155,240,255,0.1), rgba(163,255,191,0.1))',
-              borderRadius: '16px', border: '1px solid var(--color-border)',
-              padding: '20px', marginBottom: '16px',
-            }}>
-              <h4 style={{ fontWeight: '600', fontSize: '14px', marginBottom: '4px' }}>
-                Action to Consider
-              </h4>
-              <p style={{ fontSize: '14px', fontWeight: '500', marginBottom: '8px' }}>
-                {result.actionToConsider}
-              </p>
-              {result.actionDescription && (
-                <p style={{ color: 'var(--color-text-muted)', fontSize: '13px', lineHeight: '1.5' }}>
-                  {result.actionDescription}
-                </p>
-              )}
-            </div>
-          )}
-
-          {/* CTA */}
-          <div style={{
-            textAlign: 'center', padding: '24px',
-            background: 'var(--color-surface)', borderRadius: '16px',
-            border: '1px solid var(--color-border)',
-          }}>
-            <p style={{ fontWeight: '600', marginBottom: '4px' }}>
-              Want daily tracking & trends?
-            </p>
-            <p style={{ color: 'var(--color-text-muted)', fontSize: '14px', marginBottom: '16px' }}>
-              Download PoopCheck for full gut health scoring, pattern detection, and health reports.
-            </p>
-            <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <a
-                href="/download/"
-                style={{
-                  padding: '10px 24px', borderRadius: '9999px',
-                  background: 'var(--color-primary)', color: 'var(--color-text-dark)',
-                  fontWeight: '600', fontSize: '14px', textDecoration: 'none',
-                }}
-              >
-                Download App
-              </a>
-              <button
-                onClick={reset}
-                style={{
-                  padding: '10px 24px', borderRadius: '9999px',
-                  background: 'transparent', color: 'var(--color-text)',
-                  fontWeight: '600', fontSize: '14px', border: '1px solid var(--color-border)',
-                  cursor: 'pointer',
-                }}
-              >
-                Analyze Another
-              </button>
-            </div>
-          </div>
-        </div>
       )}
     </div>
   );
 }
 
-interface TeaserResultProps {
-  result: AnalysisResult;
+interface ResultCardProps {
+  result: PhotoCheckResult;
   platform: Platform;
   color: string;
   statusColor: (status: string) => string;
@@ -600,22 +428,17 @@ interface TeaserResultProps {
 }
 
 /**
- * The 'teaser' side of the photo-check test: the Bristol type, any check that
- * came back red, and the way into the app. The written analysis and the other
- * checks are left off the screen; a free account sees them in the app (a
- * traffic light per check, the red ones explained). The response still holds
- * them: if this side wins, /api/analyze should stop sending them.
+ * The Bristol type, any check that came back red, and the way into the app.
+ * The written analysis and the other checks are only named: the server does
+ * not send them (utils/photoCheckResult.ts). A free account sees them in the
+ * app, a traffic light per check with the red ones explained.
  */
-function TeaserResult({ result, platform, color, statusColor, onReset }: TeaserResultProps) {
+function ResultCard({ result, platform, color, statusColor, onReset }: ResultCardProps) {
   const type = result.primaryPrediction.type;
   const line = BRISTOL_LINES[bristolNumber(type)];
-  const screenings = Object.entries(result.screenings ?? {});
   // Never held back: a result that stands out is always explained.
-  const red = screenings.filter(([, s]) => s.status === 'red');
-  const held = screenings.length
-    ? screenings.filter(([, s]) => s.status !== 'red').map(([key]) => key)
-    : CHECKS;
-  const campaign = checkCampaignFor('teaser');
+  const red = Object.entries(result.screenings);
+  const held = CHECKS.filter(key => !(key in result.screenings));
   const path = typeof location === 'undefined' ? '/' : location.pathname;
 
   return (
@@ -689,10 +512,10 @@ function TeaserResult({ result, platform, color, statusColor, onReset }: TeaserR
         {/* The buttons come before the list so a phone shows them without scrolling. */}
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '20px' }}>
           {platform !== 'android' && (
-            <StoreButton store="ios" href={appStoreUrl(path, campaign)} />
+            <StoreButton store="ios" href={appStoreUrl(path, CHECK_CAMPAIGN)} />
           )}
           {platform !== 'ios' && (
-            <StoreButton store="android" href={playStoreUrl(path, campaign)} />
+            <StoreButton store="android" href={playStoreUrl(path, CHECK_CAMPAIGN)} />
           )}
         </div>
         <div style={{

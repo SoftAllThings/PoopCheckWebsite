@@ -45,8 +45,8 @@ const { seo, schema } = Astro.props;
     </a>
     <slot />
     <script>
-      // The photo-check test: a visitor who got a result carries their side of
-      // the test on every store link, on every page (see utils/checkTest.ts).
+      // A visitor who ran the free photo check carries that on every store
+      // link, on every page (see utils/checkTest.ts).
       import { tagStoreLinks } from '../utils/checkTest';
       tagStoreLinks();
     </script>

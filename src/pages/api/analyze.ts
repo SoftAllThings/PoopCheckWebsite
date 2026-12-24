@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 // @ts-expect-error — provided at runtime by @astrojs/cloudflare
 import { env } from 'cloudflare:workers';
+import { publicEventStream } from '../../utils/photoCheckResult';
 
 export const prerender = false;
 
@@ -173,7 +174,8 @@ export const POST: APIRoute = async ({ request, locals, clientAddress }) => {
     void commitOnSuccess();
   }
 
-  return new Response(clientStream, {
+  // 8. The visitor gets the short result; the rest stays on the server.
+  return new Response(clientStream.pipeThrough(publicEventStream()), {
     status: 200,
     headers: {
       'Content-Type': 'text/event-stream',

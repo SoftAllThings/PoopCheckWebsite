@@ -36,6 +36,12 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
 
+      # A new article also gets a tall picture for Pinterest and its place in
+      # the Pin feed. Needs the header drawn above. Never fails the deploy.
+      - name: Draw missing Pinterest pictures
+        run: node scripts/pins/generate.mjs
+        continue-on-error: true
+
       - run: npm run deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -52,15 +58,15 @@ jobs:
 
       # Keep what was drawn, so it is drawn (and paid for) once. A push made
       # with the workflow's own token does not start another deploy.
-      - name: Commit new header illustrations
+      - name: Commit new pictures
         if: always()
         run: |
-          git add public/images/headers src/content/blog
+          git add public/images/headers src/content/blog public/images/pins src/data/pins.json
           if git diff --cached --quiet; then
-            echo "No new header illustrations."
+            echo "No new pictures."
             exit 0
           fi
-          names=$(git diff --cached --name-only -- public/images/headers | xargs -n1 basename | sed 's/\.jpg$//' | paste -sd, -)
+          names=$(git diff --cached --name-only -- public/images/headers public/images/pins | xargs -n1 basename | sed 's/\.jpg$//' | sort -u | paste -sd, -)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -q -m "header illustrations: ${names:-frontmatter only}"
@@ -69,5 +75,5 @@ jobs:
             git pull --rebase origin master || true
             sleep 5
           done
-          echo "::warning::Could not push the new header illustrations. The next deploy will draw them again."
+          echo "::warning::Could not push the new pictures. The next deploy will draw them again."
 

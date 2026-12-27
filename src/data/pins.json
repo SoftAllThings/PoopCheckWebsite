@@ -1,0 +1,753 @@
+{
+ "articles": [
+  {
+   "slug": "orange-stool-causes",
+   "path": "/poopcheck-blog/orange-stool-causes/",
+   "title": "Orange Stool: Causes, Red Flags, and When to See a Doctor",
+   "description": "Most orange stool traces to beta-carotene foods, dyes, or antacids — not a bile problem. Here's how to tell benign orange stool from the red-flag kind.",
+   "image": "/images/pins/orange-stool-causes.jpg",
+   "bytes": 86296,
+   "release": "2026-12-27"
+  },
+  {
+   "slug": "pencil-thin-stools-when-to-worry",
+   "path": "/poopcheck-blog/pencil-thin-stools-when-to-worry/",
+   "title": "Narrow, Thin & Ribbon-Like Stool: When to Worry",
+   "description": "Narrow, pencil-thin or ribbon-like stool is usually benign — but a lasting change in stool caliber deserves attention. What the evidence actually says.",
+   "image": "/images/pins/pencil-thin-stools-when-to-worry.jpg",
+   "bytes": 78972,
+   "release": "2026-12-27"
+  },
+  {
+   "slug": "what-causes-floating-stool",
+   "path": "/poopcheck-blog/what-causes-floating-stool/",
+   "title": "Why Does My Stool Float? Causes, Red Flags, and When to Worry",
+   "description": "Floating stool is usually harmless gas, not fat. Here's how to tell benign causes from malabsorption red flags like steatorrhea, and when to see a doctor.",
+   "image": "/images/pins/what-causes-floating-stool.jpg",
+   "bytes": 81250,
+   "release": "2026-12-27"
+  },
+  {
+   "slug": "exercise-and-bowel-movements",
+   "path": "/poopcheck-blog/exercise-and-bowel-movements/",
+   "title": "Why Does Walking Make You Poop? The Science",
+   "description": "Walking and aerobic exercise speed colonic transit and cut constipation risk by 31%. Why movement makes you poop — and what runner's trots actually are.",
+   "image": "/images/pins/exercise-and-bowel-movements.jpg",
+   "bytes": 78379,
+   "release": "2026-12-28"
+  },
+  {
+   "slug": "undigested-food-in-stool",
+   "path": "/poopcheck-blog/undigested-food-in-stool/",
+   "title": "Undigested Food in Stool: What It Means and When to Worry",
+   "description": "Undigested food in your stool is usually harmless fibre. Here's when it flags celiac, pancreatic insufficiency, or SIBO, and what to do.",
+   "image": "/images/pins/undigested-food-in-stool.jpg",
+   "bytes": 104174,
+   "release": "2026-12-28"
+  },
+  {
+   "slug": "waking-up-to-poop-at-night",
+   "path": "/poopcheck-blog/waking-up-to-poop-at-night/",
+   "title": "Waking Up at Night to Poop: What It Means and When to Worry",
+   "description": "Waking up to poop at night isn't normal for IBS. Here's what nocturnal bowel movements usually signal — and the red flags that need a doctor.",
+   "image": "/images/pins/waking-up-to-poop-at-night.jpg",
+   "bytes": 90867,
+   "release": "2026-12-28"
+  },
+  {
+   "slug": "foamy-stool-causes-and-when-to-worry",
+   "path": "/poopcheck-blog/foamy-stool-causes-and-when-to-worry/",
+   "title": "Foamy Stool: Causes, Red Flags, and When to Worry",
+   "description": "Foamy stool is usually a diet or gas issue, not an illness. Here's how to tell benign froth from fat malabsorption, celiac, or pancreatic red flags.",
+   "image": "/images/pins/foamy-stool-causes-and-when-to-worry.jpg",
+   "bytes": 90322,
+   "release": "2026-12-29"
+  },
+  {
+   "slug": "how-hydration-affects-stool",
+   "path": "/poopcheck-blog/how-hydration-affects-stool/",
+   "title": "Does Drinking Water Make You Poop?",
+   "description": "Your colon reclaims about 1.5 litres of water a day. Why water makes you poop, whether too little causes constipation, and how much you actually need.",
+   "image": "/images/pins/how-hydration-affects-stool.jpg",
+   "bytes": 63965,
+   "release": "2026-12-29"
+  },
+  {
+   "slug": "pebble-poop-what-it-means",
+   "path": "/poopcheck-blog/pebble-poop-what-it-means/",
+   "title": "Pebble Poop: What It Means and How to Fix It",
+   "description": "Pebble poop is Bristol Type 1 — small, hard pellets that signal slow colon transit. What causes rabbit-like stool, how to fix it, when to worry.",
+   "image": "/images/pins/pebble-poop-what-it-means.jpg",
+   "bytes": 82300,
+   "release": "2026-12-29"
+  },
+  {
+   "slug": "alternating-constipation-diarrhea",
+   "path": "/poopcheck-blog/alternating-constipation-diarrhea/",
+   "title": "Alternating Constipation and Diarrhea: What the Pattern Means",
+   "description": "Alternating hard and loose stools usually point to IBS-M, but overflow diarrhea and other causes look identical. Here's how to tell them apart.",
+   "image": "/images/pins/alternating-constipation-diarrhea.jpg",
+   "bytes": 97631,
+   "release": "2026-12-30"
+  },
+  {
+   "slug": "fiber-and-stool-consistency",
+   "path": "/poopcheck-blog/fiber-and-stool-consistency/",
+   "title": "Fiber and Stool Consistency: How Each Type Shapes Your Poop",
+   "description": "How soluble vs insoluble fiber shapes stool consistency, daily intake targets, best food sources, and why ramping up fiber too fast causes gas.",
+   "image": "/images/pins/fiber-and-stool-consistency.jpg",
+   "bytes": 105931,
+   "release": "2026-12-30"
+  },
+  {
+   "slug": "red-stool-causes",
+   "path": "/poopcheck-blog/red-stool-causes/",
+   "title": "Red Stool: Food, Blood, and How to Tell the Difference",
+   "description": "Red stool can be beets, cranberries or red dye — or it can be bleeding. Here's how to tell benign causes from blood, and when to see a doctor.",
+   "image": "/images/pins/red-stool-causes.jpg",
+   "bytes": 90729,
+   "release": "2026-12-30"
+  },
+  {
+   "slug": "mucus-in-stool",
+   "path": "/poopcheck-blog/mucus-in-stool/",
+   "title": "Mucus in Stool: What's Normal and When to Worry",
+   "description": "A little mucus in stool is normal — but a lot can signal IBS, IBD, or infection. Learn what's typical, what's not, and when to call your doctor.",
+   "image": "/images/pins/mucus-in-stool.jpg",
+   "bytes": 83565,
+   "release": "2026-12-31"
+  },
+  {
+   "slug": "seeds-in-poop",
+   "path": "/poopcheck-blog/seeds-in-poop/",
+   "title": "Seeds in Poop: Why They Show Up, Even If You Did Not Eat Any",
+   "description": "Seeds in your poop are almost always harmless undigested fibre. Here are the hidden sources, the look-alikes, and when seed-shaped bits mean a doctor.",
+   "image": "/images/pins/seeds-in-poop.jpg",
+   "bytes": 87306,
+   "release": "2026-12-31"
+  },
+  {
+   "slug": "stool-smell-what-it-means",
+   "path": "/poopcheck-blog/stool-smell-what-it-means/",
+   "title": "Why Does My Poop Smell So Bad? What Stool Odor Actually Means",
+   "description": "Stool smell is mostly hydrogen sulfide from gut bacteria fermenting protein. Here's what foul, sweet, or metallic odors mean — and when to see a doctor.",
+   "image": "/images/pins/stool-smell-what-it-means.jpg",
+   "bytes": 88311,
+   "release": "2026-12-31"
+  },
+  {
+   "slug": "high-protein-diet-constipation",
+   "path": "/poopcheck-blog/high-protein-diet-constipation/",
+   "title": "Does Too Much Protein Cause Constipation?",
+   "description": "High-protein diets often cause hard, difficult stool by displacing fibre and pulling water from the colon. The mechanism, the data, and how to fix it.",
+   "image": "/images/pins/high-protein-diet-constipation.jpg",
+   "bytes": 81608,
+   "release": "2027-01-01"
+  },
+  {
+   "slug": "pale-stool-causes-and-when-to-worry",
+   "path": "/poopcheck-blog/pale-stool-causes-and-when-to-worry/",
+   "title": "Pale Stool: What Clay-Colored Poop Means and When to Worry",
+   "description": "Pale or clay-colored stool means bile isn't reaching your gut. Most causes are mild, but some need same-day care. Here's how to tell them apart.",
+   "image": "/images/pins/pale-stool-causes-and-when-to-worry.jpg",
+   "bytes": 80670,
+   "release": "2027-01-01"
+  },
+  {
+   "slug": "what-your-poop-color-means",
+   "path": "/poopcheck-blog/what-your-poop-color-means/",
+   "title": "What Your Poop Color Means: A Complete Guide",
+   "description": "Learn what different stool colors indicate about your health. From brown to green, yellow, black, and red — understand what's normal and when to see a doctor.",
+   "image": "/images/pins/what-your-poop-color-means.jpg",
+   "bytes": 75653,
+   "release": "2027-01-01"
+  },
+  {
+   "slug": "bristol-stool-chart-types-explained",
+   "path": "/poopcheck-blog/bristol-stool-chart-types-explained/",
+   "title": "Bristol Stool Chart: All 7 Types Explained",
+   "description": "The Bristol Stool Scale classifies stool into 7 types. Learn what each type means for your digestive health and which types indicate a healthy gut.",
+   "image": "/images/pins/bristol-stool-chart-types-explained.jpg",
+   "bytes": 66233,
+   "release": "2027-01-02"
+  },
+  {
+   "slug": "light-brown-vs-dark-brown-poop",
+   "path": "/poopcheck-blog/light-brown-vs-dark-brown-poop/",
+   "title": "Light Brown vs Dark Brown Poop: What the Shade Means",
+   "description": "Light brown and dark brown stool are both in the normal range. Here's what shifts the shade and the point where lighter or darker becomes a red flag.",
+   "image": "/images/pins/light-brown-vs-dark-brown-poop.jpg",
+   "bytes": 75358,
+   "release": "2027-01-02"
+  },
+  {
+   "slug": "sticky-poop-what-it-means",
+   "path": "/poopcheck-blog/sticky-poop-what-it-means/",
+   "title": "Sticky Poop: What Causes It and When to See a Doctor",
+   "description": "Sticky poop usually means too much dietary fat, excess mucus, or fat malabsorption. Here's when it's harmless and when to see a doctor.",
+   "image": "/images/pins/sticky-poop-what-it-means.jpg",
+   "bytes": 99679,
+   "release": "2027-01-02"
+  },
+  {
+   "slug": "feeling-incomplete-bowel-movement",
+   "path": "/poopcheck-blog/feeling-incomplete-bowel-movement/",
+   "title": "Feeling of Incomplete Bowel Movement: Causes and Fixes",
+   "description": "The feeling of an incomplete bowel movement usually points to constipation, IBS, or pelvic floor dysfunction. Here's how to tell which — and what fixes it.",
+   "image": "/images/pins/feeling-incomplete-bowel-movement.jpg",
+   "bytes": 82798,
+   "release": "2027-01-03"
+  },
+  {
+   "slug": "mushy-poop-what-it-means",
+   "path": "/poopcheck-blog/mushy-poop-what-it-means/",
+   "title": "Mushy Poop: What Bristol Type 6 Means and When to Worry",
+   "description": "Mushy poop is Bristol Type 6: fluffy stool with ragged edges from fast gut transit. What causes it, how to firm it up, and the red flags.",
+   "image": "/images/pins/mushy-poop-what-it-means.jpg",
+   "bytes": 93098,
+   "release": "2027-01-03"
+  },
+  {
+   "slug": "yellow-stool-causes",
+   "path": "/poopcheck-blog/yellow-stool-causes/",
+   "title": "Yellow Stool: What It Means and When to See a Doctor",
+   "description": "Most yellow stool is from diet or fast transit — but greasy, floating, foul-smelling yellow stool can signal malabsorption. Here's how to tell which is which.",
+   "image": "/images/pins/yellow-stool-causes.jpg",
+   "bytes": 81237,
+   "release": "2027-01-03"
+  },
+  {
+   "slug": "black-stool-causes",
+   "path": "/poopcheck-blog/black-stool-causes/",
+   "title": "Black Stool: Benign Causes vs Medical Emergencies",
+   "description": "Most black stool is from iron, Pepto-Bismol, or blueberries — not bleeding. Here's how to tell benign causes from melena and when to get to the ER.",
+   "image": "/images/pins/black-stool-causes.jpg",
+   "bytes": 77054,
+   "release": "2027-01-04"
+  },
+  {
+   "slug": "magnesium-for-constipation",
+   "path": "/poopcheck-blog/magnesium-for-constipation/",
+   "title": "Magnesium for Constipation: Which Form Actually Works",
+   "description": "Magnesium oxide, citrate, hydroxide, glycinate: which works for constipation, the evidence-based doses, and when to avoid them.",
+   "image": "/images/pins/magnesium-for-constipation.jpg",
+   "bytes": 88027,
+   "release": "2027-01-04"
+  },
+  {
+   "slug": "morning-poop-why",
+   "path": "/poopcheck-blog/morning-poop-why/",
+   "title": "Why Coffee Makes You Poop: The Gastrocolic Reflex Explained",
+   "description": "Coffee makes you poop because chlorogenic acids and gastrin trigger the gastrocolic reflex within 4 minutes. Even decaf works.",
+   "image": "/images/pins/morning-poop-why.jpg",
+   "bytes": 98010,
+   "release": "2027-01-04"
+  },
+  {
+   "slug": "ibs-plague-of-the-millenium",
+   "path": "/poopcheck-blog/ibs-plague-of-the-millenium/",
+   "title": "IBS: Why It's the Plague of the Third Millennium",
+   "description": "IBS affects up to 15% of people worldwide. Learn the symptoms, subtypes, triggers, and evidence-based ways to manage this chronic gut disorder.",
+   "image": "/images/pins/ibs-plague-of-the-millenium.jpg",
+   "bytes": 76221,
+   "release": "2027-01-05"
+  },
+  {
+   "slug": "poopmaxxing-explained",
+   "path": "/poopcheck-blog/poopmaxxing-explained/",
+   "title": "Poopmaxxing Explained: What the TikTok Trend Gets Right (and Wrong)",
+   "description": "Poopmaxxing is TikTok's push to optimize your bowel movements. Here's what gastroenterologists say works and when 'maxxing' tips into anxiety.",
+   "image": "/images/pins/poopmaxxing-explained.jpg",
+   "bytes": 93673,
+   "release": "2027-01-05"
+  },
+  {
+   "slug": "why-does-alcohol-make-me-poop",
+   "path": "/poopcheck-blog/why-does-alcohol-make-me-poop/",
+   "title": "Why Does Alcohol Make Me Poop? The Hangover Diarrhea Explained",
+   "description": "Alcohol speeds gut transit, pulls water into your intestines, and feeds colon bacteria sugar. Here's why beer and wine cause diarrhea — and when to worry.",
+   "image": "/images/pins/why-does-alcohol-make-me-poop.jpg",
+   "bytes": 91263,
+   "release": "2027-01-05"
+  },
+  {
+   "slug": "apple-cider-vinegar-for-gut-health",
+   "path": "/poopcheck-blog/apple-cider-vinegar-for-gut-health/",
+   "title": "Apple Cider Vinegar for Gut Health: What the Research Actually Shows",
+   "description": "Does apple cider vinegar help gut health? The clinical evidence on gastric emptying, the microbiome, the probiotic claim, and the real side effects.",
+   "image": "/images/pins/apple-cider-vinegar-for-gut-health.jpg",
+   "bytes": 81244,
+   "release": "2027-01-06"
+  },
+  {
+   "slug": "do-i-have-colon-cancer",
+   "path": "/poopcheck-blog/do-i-have-colon-cancer/",
+   "title": "Do I Have Colon Cancer? Symptoms and When to See a Doctor",
+   "description": "Worried your symptoms might be colon cancer? Learn the red-flag signs, common non-serious causes, and when to see a doctor versus wait it out.",
+   "image": "/images/pins/do-i-have-colon-cancer.jpg",
+   "bytes": 83760,
+   "release": "2027-01-06"
+  },
+  {
+   "slug": "fermented-foods-vs-probiotic-supplements",
+   "path": "/poopcheck-blog/fermented-foods-vs-probiotic-supplements/",
+   "title": "Fermented Foods vs Probiotics: Which Is Better for Your Gut?",
+   "description": "Fermented foods raise microbiome diversity and lower inflammation; probiotic supplements work for specific strains and conditions. Here's how to choose.",
+   "image": "/images/pins/fermented-foods-vs-probiotic-supplements.jpg",
+   "bytes": 102774,
+   "release": "2027-01-06"
+  },
+  {
+   "slug": "bloating-vs-constipation",
+   "path": "/poopcheck-blog/bloating-vs-constipation/",
+   "title": "Bloating vs. Constipation: How to Tell the Difference",
+   "description": "Bloated but still pooping? The stool patterns, timing cues, and symptoms that separate gas bloating from constipation bloating — and when to see a doctor.",
+   "image": "/images/pins/bloating-vs-constipation.jpg",
+   "bytes": 64877,
+   "release": "2027-01-07"
+  },
+  {
+   "slug": "constipation-causes-and-remedies",
+   "path": "/poopcheck-blog/constipation-causes-and-remedies/",
+   "title": "Constipation Remedies: What Actually Works (and Red Flags)",
+   "description": "Constipation remedies that actually work, by evidence: fiber, fluid, PEG laxatives, and the red flags that mean you need a workup, not a remedy.",
+   "image": "/images/pins/constipation-causes-and-remedies.jpg",
+   "bytes": 97873,
+   "release": "2027-01-07"
+  },
+  {
+   "slug": "how-long-food-takes-to-digest",
+   "path": "/poopcheck-blog/how-long-food-takes-to-digest/",
+   "title": "How Long Does Food Take to Digest? A Transit-Time Guide",
+   "description": "How long food takes to digest by stage — stomach, small intestine, colon — plus the factors that speed your transit time up or slow it down.",
+   "image": "/images/pins/how-long-food-takes-to-digest.jpg",
+   "bytes": 96192,
+   "release": "2027-01-07"
+  },
+  {
+   "slug": "ai-stool-test-colorectal-cancer-detection",
+   "path": "/poopcheck-blog/ai-stool-test-colorectal-cancer-detection/",
+   "title": "AI Stool Test Detects 90% of Colorectal Cancers: What the Study Means",
+   "description": "A new AI stool test reads gut bacteria at subspecies level and detects 90% of colorectal cancers. Here's what the evidence shows and what it doesn't.",
+   "image": "/images/pins/ai-stool-test-colorectal-cancer-detection.jpg",
+   "bytes": 88009,
+   "release": "2027-01-08"
+  },
+  {
+   "slug": "gut-microbiome-testing-worth-it",
+   "path": "/poopcheck-blog/gut-microbiome-testing-worth-it/",
+   "title": "Gut Microbiome Tests: Are They Worth the Money in 2026?",
+   "description": "An evidence-based look at gut microbiome tests in 2026 — what Viome, ZOE, and Ombre can and cannot tell you, and when to save your money.",
+   "image": "/images/pins/gut-microbiome-testing-worth-it.jpg",
+   "bytes": 97572,
+   "release": "2027-01-08"
+  },
+  {
+   "slug": "oily-stool-causes-and-when-to-worry",
+   "path": "/poopcheck-blog/oily-stool-causes-and-when-to-worry/",
+   "title": "Oily Stool: Causes of Greasy Poop and When to Worry",
+   "description": "Oily stool that floats, looks greasy, and leaves an oil film often means fat malabsorption. What causes greasy poop, and when to see a doctor.",
+   "image": "/images/pins/oily-stool-causes-and-when-to-worry.jpg",
+   "bytes": 96142,
+   "release": "2027-01-08"
+  },
+  {
+   "slug": "cag-170-gut-bacteria-health-marker",
+   "path": "/poopcheck-blog/cag-170-gut-bacteria-health-marker/",
+   "title": "CAG-170: The Hidden Gut Bacterium That Tracks Good Health",
+   "description": "A 2026 study found CAG-170, a hidden gut bacterium, is consistently higher in healthy people across 39 countries. Here's what the discovery means.",
+   "image": "/images/pins/cag-170-gut-bacteria-health-marker.jpg",
+   "bytes": 94541,
+   "release": "2027-01-09"
+  },
+  {
+   "slug": "do-colonics-work",
+   "path": "/poopcheck-blog/do-colonics-work/",
+   "title": "Do Colonics Actually Work? What the Evidence Says",
+   "description": "Do colonics work? Major medical institutions say no. Evidence shows no proven benefit and risks ranging from cramping to bowel perforation.",
+   "image": "/images/pins/do-colonics-work.jpg",
+   "bytes": 87892,
+   "release": "2027-01-09"
+  },
+  {
+   "slug": "ozempic-and-bowel-changes",
+   "path": "/poopcheck-blog/ozempic-and-bowel-changes/",
+   "title": "Ozempic Constipation: Why GLP-1 Drugs Slow Your Bowels",
+   "description": "Ozempic constipation is real and dose-dependent. Here's how GLP-1 drugs slow gastric emptying, the trial-reported rates, what to do, and red flags.",
+   "image": "/images/pins/ozempic-and-bowel-changes.jpg",
+   "bytes": 72576,
+   "release": "2027-01-09"
+  },
+  {
+   "slug": "antibiotics-and-gut-microbiome-recovery",
+   "path": "/poopcheck-blog/antibiotics-and-gut-microbiome-recovery/",
+   "title": "Antibiotics and Gut Microbiome Recovery: How Long It Actually Takes",
+   "description": "How long the gut microbiome takes to recover after antibiotics, which species don't come back, and the evidence-based ways to help it bounce back faster.",
+   "image": "/images/pins/antibiotics-and-gut-microbiome-recovery.jpg",
+   "bytes": 96113,
+   "release": "2027-01-10"
+  },
+  {
+   "slug": "diarrhea-causes-and-when-to-worry",
+   "path": "/poopcheck-blog/diarrhea-causes-and-when-to-worry/",
+   "title": "Diarrhea: Causes, Home Care, and When to Worry",
+   "description": "Diarrhea causes range from 24-hour viruses to IBD. Here's what triggers it, evidence-based home care, when loperamide helps vs hurts, and the red flags.",
+   "image": "/images/pins/diarrhea-causes-and-when-to-worry.jpg",
+   "bytes": 71496,
+   "release": "2027-01-10"
+  },
+  {
+   "slug": "period-poop-why-it-happens",
+   "path": "/poopcheck-blog/period-poop-why-it-happens/",
+   "title": "Period Poop: Why Your Stool Changes With Your Cycle",
+   "description": "Period diarrhea, pre-period constipation, and cramping stools are driven by prostaglandins. Here's the full cycle-by-cycle pattern and when to see a doctor.",
+   "image": "/images/pins/period-poop-why-it-happens.jpg",
+   "bytes": 81131,
+   "release": "2027-01-10"
+  },
+  {
+   "slug": "bovine-colostrum-for-gut-health",
+   "path": "/poopcheck-blog/bovine-colostrum-for-gut-health/",
+   "title": "Does Bovine Colostrum Help Gut Health? What the Evidence Says",
+   "description": "Bovine colostrum for gut health: what clinical trials actually show, who benefits, dosing, allergies, and where the hype outruns the science.",
+   "image": "/images/pins/bovine-colostrum-for-gut-health.jpg",
+   "bytes": 101266,
+   "release": "2027-01-11"
+  },
+  {
+   "slug": "gut-microbiome-biological-age",
+   "path": "/poopcheck-blog/gut-microbiome-biological-age/",
+   "title": "Can Your Gut Bacteria Reveal Your Biological Age?",
+   "description": "Microbiome aging clocks aim to estimate biological age from a stool sample. Here is what the 2026 evidence shows — and what it still cannot do.",
+   "image": "/images/pins/gut-microbiome-biological-age.jpg",
+   "bytes": 79937,
+   "release": "2027-01-11"
+  },
+  {
+   "slug": "sibo-explained",
+   "path": "/poopcheck-blog/sibo-explained/",
+   "title": "SIBO Explained: Causes, Breath Tests, and What Actually Treats It",
+   "description": "SIBO causes bloating, gas, and altered stools when bacteria overgrow the small intestine. Here's how breath tests work and what rifaximin and diet actually do.",
+   "image": "/images/pins/sibo-explained.jpg",
+   "bytes": 88274,
+   "release": "2027-01-11"
+  },
+  {
+   "slug": "butyrate-intestinal-memory-2026",
+   "path": "/poopcheck-blog/butyrate-intestinal-memory-2026/",
+   "title": "Butyrate's 'Intestinal Memory': What the 2026 Nature Study Found",
+   "description": "A July 2026 Nature Communications study shows butyrate from fiber leaves a lasting anti-inflammatory imprint on gut cells. What that means for your gut.",
+   "image": "/images/pins/butyrate-intestinal-memory-2026.jpg",
+   "bytes": 89429,
+   "release": "2027-01-12"
+  },
+  {
+   "slug": "leaky-gut-real-or-myth",
+   "path": "/poopcheck-blog/leaky-gut-real-or-myth/",
+   "title": "Leaky Gut: What the Science Actually Says (and Doesn't)",
+   "description": "Increased intestinal permeability is real and measurable. 'Leaky gut syndrome' is not a recognized diagnosis. Here's where the evidence stands in 2026.",
+   "image": "/images/pins/leaky-gut-real-or-myth.jpg",
+   "bytes": 90442,
+   "release": "2027-01-12"
+  },
+  {
+   "slug": "low-fodmap-diet-guide",
+   "path": "/poopcheck-blog/low-fodmap-diet-guide/",
+   "title": "The Low FODMAP Diet: A Practical Evidence-Based Guide for IBS",
+   "description": "An evidence-based guide to the low FODMAP diet: what it is, the 3 phases, who it helps, what to eat, and risks of staying on it long term.",
+   "image": "/images/pins/low-fodmap-diet-guide.jpg",
+   "bytes": 105734,
+   "release": "2027-01-12"
+  },
+  {
+   "slug": "akkermansia-weight-regain-study-2026",
+   "path": "/poopcheck-blog/akkermansia-weight-regain-study-2026/",
+   "title": "Akkermansia Cut Weight Regain by 63% in a 2026 Trial",
+   "description": "A May 2026 Nature Medicine trial found pasteurized Akkermansia muciniphila cut post-diet weight regain from 3.2 kg to 1.2 kg. Here is what it means.",
+   "image": "/images/pins/akkermansia-weight-regain-study-2026.jpg",
+   "bytes": 94491,
+   "release": "2027-01-13"
+  },
+  {
+   "slug": "how-often-should-you-poop-3-shocking-facts-you-need-to-know",
+   "path": "/poopcheck-blog/how-often-should-you-poop-3-shocking-facts-you-need-to-know/",
+   "title": "How Often Should You Poop? 3 Facts You Need to Know",
+   "description": "Is pooping daily a must? Learn the real range of healthy bowel frequency, constipation vs. diarrhea red flags, and lifestyle tips for a happier gut.",
+   "image": "/images/pins/how-often-should-you-poop-3-shocking-facts-you-need-to-know.jpg",
+   "bytes": 77130,
+   "release": "2027-01-13"
+  },
+  {
+   "slug": "menopause-and-gut-microbiome",
+   "path": "/poopcheck-blog/menopause-and-gut-microbiome/",
+   "title": "Menopause and Gut Microbiome: Why Digestion Shifts at Midlife",
+   "description": "94% of perimenopausal and menopausal women report digestive symptoms. Here's how estrogen loss reshapes the gut microbiome and what actually helps.",
+   "image": "/images/pins/menopause-and-gut-microbiome.jpg",
+   "bytes": 93889,
+   "release": "2027-01-13"
+  },
+  {
+   "slug": "gut-brain-axis-explained",
+   "path": "/poopcheck-blog/gut-brain-axis-explained/",
+   "title": "The Gut-Brain Axis: How Your Microbiome Shapes Mood and Anxiety",
+   "description": "How the gut-brain axis links your microbiome to mood and anxiety, via the vagus nerve, serotonin, short-chain fatty acids, and the HPA stress axis.",
+   "image": "/images/pins/gut-brain-axis-explained.jpg",
+   "bytes": 95648,
+   "release": "2027-01-14"
+  },
+  {
+   "slug": "long-term-capsaicin-intake-effects-on-gut-health-and-inflammation-2",
+   "path": "/poopcheck-blog/long-term-capsaicin-intake-effects-on-gut-health-and-inflammation-2/",
+   "title": "Long-Term Capsaicin Effects on Gut Health and Inflammation",
+   "description": "Does eating spicy food every day help or hurt your gut? Explore how long-term capsaicin intake shapes your microbiome, gut barrier, and inflammation.",
+   "image": "/images/pins/long-term-capsaicin-intake-effects-on-gut-health-and-inflammation-2.jpg",
+   "bytes": 70391,
+   "release": "2027-01-14"
+  },
+  {
+   "slug": "postbiotics-explained",
+   "path": "/poopcheck-blog/postbiotics-explained/",
+   "title": "Postbiotics Explained: What They Are and What the Evidence Shows",
+   "description": "Postbiotics are beneficial compounds from inactivated microbes — no live bacteria needed. Here's the ISAPP definition and what the evidence shows.",
+   "image": "/images/pins/postbiotics-explained.jpg",
+   "bytes": 98996,
+   "release": "2027-01-14"
+  },
+  {
+   "slug": "imidazole-propionate-gut-heart-disease-2026",
+   "path": "/poopcheck-blog/imidazole-propionate-gut-heart-disease-2026/",
+   "title": "Imidazole Propionate: The Gut Bacteria Molecule That Drives Heart Disease",
+   "description": "A 2025 Nature study identified imidazole propionate (ImP), a gut microbiota metabolite, as a direct driver of atherosclerosis. Here is what it means.",
+   "image": "/images/pins/imidazole-propionate-gut-heart-disease-2026.jpg",
+   "bytes": 92151,
+   "release": "2027-01-15"
+  },
+  {
+   "slug": "maternal-gut-microbiome-infant-eczema-2026",
+   "path": "/poopcheck-blog/maternal-gut-microbiome-infant-eczema-2026/",
+   "title": "Maternal Gut Microbiome and Baby Eczema: 2026 Study Findings",
+   "description": "A 2026 Nature study of 714 mothers found lower maternal gut microbiome diversity predicts baby eczema in the first year. What that means for parents.",
+   "image": "/images/pins/maternal-gut-microbiome-infant-eczema-2026.jpg",
+   "bytes": 93476,
+   "release": "2027-01-15"
+  },
+  {
+   "slug": "stopping-ozempic-weight-regain-microbiome-2026",
+   "path": "/poopcheck-blog/stopping-ozempic-weight-regain-microbiome-2026/",
+   "title": "Stopping Ozempic: The Gut Microbiome Behind Weight Regain",
+   "description": "A 2026 study links post-Ozempic weight regain to gut microbiome dysbiosis, dropping bile acids, and rebounding brain appetite signals. Here's what to know.",
+   "image": "/images/pins/stopping-ozempic-weight-regain-microbiome-2026.jpg",
+   "bytes": 97985,
+   "release": "2027-01-15"
+  },
+  {
+   "slug": "microplastics-in-stool-2026",
+   "path": "/poopcheck-blog/microplastics-in-stool-2026/",
+   "title": "Microplastics in Stool: What 2026 Research Actually Shows",
+   "description": "What research shows about microplastics in human stool: Schwabl's pilot study, IBD correlations, gut-microbiome effects, and how to lower exposure.",
+   "image": "/images/pins/microplastics-in-stool-2026.jpg",
+   "bytes": 99874,
+   "release": "2027-01-16"
+  },
+  {
+   "slug": "top-fermented-beverages-to-enhance-your-gut-health-naturally",
+   "path": "/poopcheck-blog/top-fermented-beverages-to-enhance-your-gut-health-naturally/",
+   "title": "Top Fermented Drinks to Naturally Boost Gut Health",
+   "description": "Kefir, kombucha, beet kvass — discover the best fermented drinks for gut health, how they work, and practical tips for adding them to your routine.",
+   "image": "/images/pins/top-fermented-beverages-to-enhance-your-gut-health-naturally.jpg",
+   "bytes": 87063,
+   "release": "2027-01-16"
+  },
+  {
+   "slug": "why-is-my-poop-green-decoding-the-secret-language-of-your-stool",
+   "path": "/poopcheck-blog/why-is-my-poop-green-decoding-the-secret-language-of-your-stool/",
+   "title": "Why Is My Poop Green? What Stool Color Really Means",
+   "description": "Green poop, black poop, yellow stool — what do the colors actually mean? A practical guide to decoding stool color changes and when to worry.",
+   "image": "/images/pins/why-is-my-poop-green-decoding-the-secret-language-of-your-stool.jpg",
+   "bytes": 98840,
+   "release": "2027-01-16"
+  },
+  {
+   "slug": "how-to-improve-gut-health",
+   "path": "/poopcheck-blog/how-to-improve-gut-health/",
+   "title": "10 Evidence-Based Ways to Improve Your Gut Health",
+   "description": "Discover 10 proven strategies to improve your gut health naturally. From diet changes to stress management, learn what actually works.",
+   "image": "/images/pins/how-to-improve-gut-health.jpg",
+   "bytes": 91475,
+   "release": "2027-01-17"
+  },
+  {
+   "slug": "sleep-and-gut-health",
+   "path": "/poopcheck-blog/sleep-and-gut-health/",
+   "title": "Sleep and Gut Health: How Bad Sleep Rewires Your Microbiome",
+   "description": "Sleep and gut health are linked: poor sleep lowers microbiome diversity and shifts bacterial balance. What 2026 research shows, and what to do.",
+   "image": "/images/pins/sleep-and-gut-health.jpg",
+   "bytes": 94775,
+   "release": "2027-01-17"
+  },
+  {
+   "slug": "sugar-free-diet-gut-microbiome-2026",
+   "path": "/poopcheck-blog/sugar-free-diet-gut-microbiome-2026/",
+   "title": "Sugar-Free Diet and Gut Health: What ENDO 2026 Actually Found",
+   "description": "A new ENDO 2026 mouse study found a sucrose-free low-fat diet triggered gut inflammation, insulin resistance, and fatty liver signs. Here is what it means.",
+   "image": "/images/pins/sugar-free-diet-gut-microbiome-2026.jpg",
+   "bytes": 100562,
+   "release": "2027-01-17"
+  },
+  {
+   "slug": "bloating-causes-and-remedies",
+   "path": "/poopcheck-blog/bloating-causes-and-remedies/",
+   "title": "Bloating: Causes, Triggers, and What Actually Reduces It",
+   "description": "Bloating causes and remedies, decoded: food triggers, IBS, SIBO, motility, and the diet, peppermint oil, and biofeedback evidence that actually works.",
+   "image": "/images/pins/bloating-causes-and-remedies.jpg",
+   "bytes": 95223,
+   "release": "2027-01-18"
+  },
+  {
+   "slug": "fibermaxxing-explained",
+   "path": "/poopcheck-blog/fibermaxxing-explained/",
+   "title": "Fibermaxxing Explained: Is the High-Fiber TikTok Trend Safe?",
+   "description": "Fibermaxxing is the TikTok habit of pushing fiber to 30g+ a day. Here's what the science actually shows, the real benefits, and who should skip it.",
+   "image": "/images/pins/fibermaxxing-explained.jpg",
+   "bytes": 110326,
+   "release": "2027-01-18"
+  },
+  {
+   "slug": "probiotics-vs-prebiotics",
+   "path": "/poopcheck-blog/probiotics-vs-prebiotics/",
+   "title": "Probiotics vs Prebiotics: What's the Difference and Which Do You Need?",
+   "description": "Probiotics are live microbes; prebiotics are the fibers that feed them. Here's how each works, food sources, and when a supplement is actually worth it.",
+   "image": "/images/pins/probiotics-vs-prebiotics.jpg",
+   "bytes": 92429,
+   "release": "2027-01-18"
+  },
+  {
+   "slug": "gut-microbiome-frailty-women-2026",
+   "path": "/poopcheck-blog/gut-microbiome-frailty-women-2026/",
+   "title": "Gut Microbiome Predicts Frailty in Older Women: 2026 SUPERB Study",
+   "description": "A 2026 Nature Communications study of 2,081 Swedish women links gut microbiome diversity to frailty, falls, and mortality, replicated in China.",
+   "image": "/images/pins/gut-microbiome-frailty-women-2026.jpg",
+   "bytes": 99114,
+   "release": "2027-01-19"
+  },
+  {
+   "slug": "how-green-stool-in-infants-predicts-future-bowel-health-insights",
+   "path": "/poopcheck-blog/how-green-stool-in-infants-predicts-future-bowel-health-insights/",
+   "title": "Green Stool in Infants: What It Means for Bowel Health",
+   "description": "Green poop in your baby's diaper? Learn what causes it, when it's normal, what research suggests about gut development, and when to call the pediatrician.",
+   "image": "/images/pins/how-green-stool-in-infants-predicts-future-bowel-health-insights.jpg",
+   "bytes": 71906,
+   "release": "2027-01-19"
+  },
+  {
+   "slug": "travel-constipation",
+   "path": "/poopcheck-blog/travel-constipation/",
+   "title": "Travel Constipation: Why You Can't Poop on Vacation",
+   "description": "Travel is the #1 cause of occasional constipation. Why vacations disrupt your routine, how long to wait, and when the pattern needs a doctor.",
+   "image": "/images/pins/travel-constipation.jpg",
+   "bytes": 82945,
+   "release": "2027-01-19"
+  },
+  {
+   "slug": "artificial-sweeteners-gut-bacteria-2026",
+   "path": "/poopcheck-blog/artificial-sweeteners-gut-bacteria-2026/",
+   "title": "Do Artificial Sweeteners Hurt Your Gut? 2026 Cambridge Evidence",
+   "description": "A 2026 Cambridge study tested 39 sweeteners on 25 gut bacteria. Most altered growth, and mixing with common drugs made it worse. What to make of it.",
+   "image": "/images/pins/artificial-sweeteners-gut-bacteria-2026.jpg",
+   "bytes": 94011,
+   "release": "2027-01-20"
+  },
+  {
+   "slug": "chemicals-damaging-gut-bacteria-2026",
+   "path": "/poopcheck-blog/chemicals-damaging-gut-bacteria-2026/",
+   "title": "168 Everyday Chemicals Are Harming Gut Bacteria, 2026 Study Finds",
+   "description": "A 2025 Nature Microbiology study tested 1,076 common chemicals and found 168 harm gut bacteria, with some driving antibiotic resistance. Here is what it means.",
+   "image": "/images/pins/chemicals-damaging-gut-bacteria-2026.jpg",
+   "bytes": 100858,
+   "release": "2027-01-20"
+  }
+ ],
+ "charts": [
+  {
+   "slug": "poop-color-chart",
+   "path": "/poop-color-chart/",
+   "title": "Poop Color Chart: What Every Stool Color Means",
+   "description": "Brown, green, yellow, orange, red, black or pale: what each stool color usually means, and which ones need a doctor.",
+   "image": "/images/charts/poop-color-chart.png",
+   "bytes": 126738,
+   "release": "2026-12-27"
+  },
+  {
+   "slug": "bristol-stool-chart",
+   "path": "/bristol/",
+   "title": "Bristol Stool Chart: All 7 Types With Pictures",
+   "description": "The 7 stool types from hard pebbles to liquid, what each one says about your digestion, and how to get back to types 3 and 4.",
+   "image": "/images/charts/bristol-stool-chart.png",
+   "bytes": 287220,
+   "release": "2026-12-28"
+  },
+  {
+   "slug": "high-fiber-foods-chart",
+   "path": "/high-fiber-foods-chart/",
+   "title": "High-Fiber Foods Chart: Grams Per Serving",
+   "description": "Beans, berries, seeds, vegetables and whole grains, sorted by grams of fiber per serving.",
+   "image": "/images/charts/high-fiber-foods-chart.png",
+   "bytes": 120702,
+   "release": "2026-12-29"
+  },
+  {
+   "slug": "baby-poop-color-chart",
+   "path": "/baby-poop-color-chart/",
+   "title": "Baby Poop Color Chart: What Every Diaper Color Means",
+   "description": "Mustard yellow, green, brown, red or white: what is normal in a diaper, and when to call the pediatrician.",
+   "image": "/images/charts/baby-poop-color-chart.png",
+   "bytes": 179088,
+   "release": "2026-12-30"
+  },
+  {
+   "slug": "low-fodmap-food-list",
+   "path": "/low-fodmap-food-list/",
+   "title": "Low FODMAP Food List: What to Eat and What to Avoid",
+   "description": "Low and high FODMAP foods side by side, for the elimination phase and for the fridge door.",
+   "image": "/images/charts/low-fodmap-food-list.png",
+   "bytes": 178016,
+   "release": "2026-12-31"
+  },
+  {
+   "slug": "high-fiber-foods-chart-printable",
+   "path": "/high-fiber-foods-chart/",
+   "title": "Printable High-Fiber Foods Chart",
+   "description": "A white version to print: grams of fiber per serving for the foods you already buy.",
+   "image": "/images/charts/high-fiber-foods-chart-printable.png",
+   "bytes": 117097,
+   "release": "2027-01-01"
+  },
+  {
+   "slug": "low-fodmap-food-list-printable",
+   "path": "/low-fodmap-food-list/",
+   "title": "Printable Low FODMAP Food List",
+   "description": "A white version to print and take along to the store.",
+   "image": "/images/charts/low-fodmap-food-list-printable.png",
+   "bytes": 174774,
+   "release": "2027-01-02"
+  },
+  {
+   "slug": "poop-color-chart-printable",
+   "path": "/poop-color-chart/",
+   "title": "Printable Poop Color Chart",
+   "description": "A white version to print: every stool color, what it usually means, and when to see a doctor.",
+   "image": "/images/charts/poop-color-chart-printable.png",
+   "bytes": 128208,
+   "release": "2027-01-03"
+  },
+  {
+   "slug": "baby-poop-color-chart-printable",
+   "path": "/baby-poop-color-chart/",
+   "title": "Printable Baby Poop Color Chart",
+   "description": "A white version for the changing table: what every diaper color means.",
+   "image": "/images/charts/baby-poop-color-chart-printable.png",
+   "bytes": 182129,
+   "release": "2027-01-04"
+  }
+ ]
+}

@@ -49,6 +49,21 @@ and push, Cloudflare redeploys in ~2 min.
 - **Retune the agent**: edit `.claude/agents/blog-writer.md`. No restart needed.
 - **Roll back a bad post**: `git revert <commit> && git push origin master`.
 
+### Pinterest
+
+[pinterest.com/getpoopcheck](https://www.pinterest.com/getpoopcheck/) fills itself from two
+feeds, `/feeds/pinterest-articles.xml` and `/feeds/pinterest-charts.xml`: every new item
+becomes a Pin that links to its page.
+
+- [scripts/pins/generate.mjs](scripts/pins/generate.mjs) draws one tall picture per article
+  from its header illustration, title and description, and writes the list with release
+  dates to `src/data/pins.json`. The deploy runs it, so a new article needs nothing extra.
+- The articles that existed on 2026-12-27 come out three a day, the charts one a day.
+- **Draw one again** (after a new title, say): `node scripts/pins/generate.mjs --only <slug>`.
+  Pinterest keeps the Pin it already made; change or delete that one on Pinterest.
+- Keep the `p:domain_verify` tag in `BaseLayout.astro`. Without it Pinterest drops the
+  claim on the site and stops reading the feeds.
+
 ### Content schema
 
 Blog post frontmatter is validated by zod in [src/content.config.ts](src/content.config.ts).

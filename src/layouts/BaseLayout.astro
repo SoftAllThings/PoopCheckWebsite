@@ -30,6 +30,8 @@ const { seo, schema } = Astro.props;
     <!-- Safari on iOS shows an Open/Get banner for the app above the page -->
     <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <!-- Claims this site for pinterest.com/getpoopcheck, which its Pin feeds (/feeds/) need -->
+    <meta name="p:domain_verify" content="b56486bb06d2d3f89767aae6d3302e8b" />
     <SEO {...seo} />
     <JsonLd schema={organizationSchema()} />
     {schema && <JsonLd schema={schema} />}

@@ -1,4 +1,5 @@
 import { SITE } from './seo';
+import { SOCIAL } from './social';
 
 /** Absolute URL for any site-relative asset path. Schema.org requires absolute. */
 export function absoluteUrl(path: string): string {
@@ -37,6 +38,7 @@ export function organizationSchema() {
     description: SITE.description,
     email: 'poopcheck@softallthings.com',
     foundingDate: '2025-01',
+    sameAs: SOCIAL.map((account) => account.url),
     parentOrganization: {
       '@type': 'Organization',
       name: 'Soft All Things LLC',

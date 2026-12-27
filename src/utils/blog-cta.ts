@@ -131,6 +131,10 @@ export const MID_ARTICLE_CTA: Record<string, { heading: string; body: string }> 
     heading: 'One greasy morning, or a run of them?',
     body: 'Oily stool after a rich meal usually clears in a day or two. Log colour and consistency across a couple of weeks and the pattern tells you whether this tracks diet or belongs in a doctor appointment.',
   },
+  'travel-constipation': {
+    heading: 'Back to baseline, or still off a week later?',
+    body: 'Travel constipation clears within a day or two of your normal routine. Log Bristol type and frequency across the trip and the week after — the two patterns side by side show whether this is the trip or something more.',
+  },
 };
 
 export const hasMidArticleCta = (slug: string): boolean => slug in MID_ARTICLE_CTA;

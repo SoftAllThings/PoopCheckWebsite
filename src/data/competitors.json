@@ -351,7 +351,7 @@
         { "name": "Red-flag / warning detection", "poopid": true, "poopcheck": "Color analysis flags red-flag colours (black, red, pale)" },
         { "name": "30-day visual trend timeline", "poopid": true, "poopcheck": "Trend history + long-term charts (advanced analytics on Premium)" },
         { "name": "Doctor-shareable PDF export", "poopid": true, "poopcheck": "Export detailed reports (Premium)" },
-        { "name": "Privacy — image blurring in history", "poopid": "BlurShield automatic blur in history and app switcher", "poopcheck": "Photos processed securely, not shared with third parties", "note": "PoopID explicitly brands the auto-blur. PoopCheck's privacy copy is on retention + non-sharing; see poopcheck.app/privacy." },
+        { "name": "Privacy — image blurring in history", "poopid": "BlurShield automatic blur in history and app switcher", "poopcheck": "Export your data or delete your account at any time", "note": "PoopID explicitly brands the auto-blur. How PoopCheck uses photos is in its privacy notice: poopcheck.app/privacy." },
         { "name": "iOS availability", "poopid": "iOS / iPadOS 18.5+ only (also macOS 15.5+ on Apple Silicon and visionOS 2.5+)", "poopcheck": "iOS 15.0+", "note": "PoopID's listing requires iOS 18.5 or later — older iPhones cannot install it." },
         { "name": "Android availability", "poopid": false, "poopcheck": true, "note": "PoopCheck ships on Google Play; PoopID has no Android release on its App Store listing." },
         { "name": "AI digestive chat assistant", "poopid": false, "poopcheck": "SOFTie (Premium)" },

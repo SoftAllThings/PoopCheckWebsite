@@ -11,7 +11,7 @@ interface Props {
 
 const {
   title = 'AI labels at scale. People check the work.',
-  intro = 'Three AI models label each photo. Our team then reviews photos, removes the unusable ones and corrects labels, and those corrections go back into training.',
+  intro = 'AI labels each photo. Our team then reviews photos, removes the unusable ones and corrects labels, and those corrections go back into training.',
   class: className,
 } = Astro.props;
 
@@ -30,13 +30,13 @@ const steps: { title: string; desc: string; icon: keyof typeof ICONS; tag?: stri
   },
   {
     title: 'AI labeling',
-    desc: 'Three models label Bristol type, color, blood, mucus and more, each with a confidence score.',
+    desc: 'Our own model labels Bristol type, color, blood, mucus and more, each with a confidence score.',
     icon: 'ai',
   },
   {
     title: 'Human review',
     tag: 'Non-medical',
-    desc: 'Our team removes unusable photos and corrects the labels the models got wrong.',
+    desc: 'Our team removes unusable photos and corrects the labels the AI got wrong.',
     icon: 'human',
     human: true,
   },
